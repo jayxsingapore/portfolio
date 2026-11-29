@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UX/UI &amp; Product Design · Sanjay</title>
+<meta name="description" content="UX/UI and product design: a rethought banking app, Total wealth management and the Go Where? wayfinding app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400;1,500&family=Inter+Tight:wght@300;400;500;600&family=Inter:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+/* ─── RESET & BASE ─── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+
+:root {
+  --bg:       #0D0D0D;
+  --surface:  #161616;
+  --border:   #2A2A2A;
+  --text:     #F0EDE8;
+  --muted:    #8A8680;
+  --accent:   #C8D400;
+  --accent-h: #D4E000;
+  --paper:    rgb(233, 229, 220);
+  --serif:    'Playfair Display', Georgia, serif;
+  --tight:    'Inter Tight', 'Helvetica Neue', sans-serif;
+  --body:     'Inter', 'Helvetica Neue', sans-serif;
+  --mono:     'DM Mono', 'Courier New', monospace;
+  --ease:     cubic-bezier(0.16, 1, 0.3, 1);
+  --nav-h:    72px;
+  --gutter:   60px;
+  --max:      1280px;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+a { text-decoration: none; color: inherit; }
+img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ─── CURSOR ─── */
+#cur {
+  position: fixed; width: 10px; height: 10px;
+  border-radius: 50%; background: var(--accent);
+  pointer-events: none; z-index: 9999;
+  transform: translate(-50%,-50%);
+  transition: width .2s var(--ease), height .2s var(--ease);
+  mix-blend-mode: difference;
+}
+#cur.big { width: 44px; height: 44px; }
+#cur-ring {
+  position: fixed; width: 38px; height: 38px;
+  border: 1px solid var(--accent); border-radius: 50%;
+  pointer-events: none; z-index: 9998;
+  transform: translate(-50%,-50%); opacity: .45;
+}
+
+/* ─── PAGE WIPE ─── */
+#wipe {
+  position: fixed; inset: 0; background: var(--accent);
+  z-index: 9990; transform-origin: bottom;
+  animation: wipeOut .9s var(--ease) .1s forwards;
+  pointer-events: none;
+}
+@keyframes wipeOut { to { transform: scaleY(0); } }
+
+/* ─── NAV ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0;
+  z-index: 500; height: var(--nav-h);
+  display: flex; align-items: center;
+  justify-content: space-between;
+  padding: 0 var(--gutter);
+  background: rgba(22,22,22,.92);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--mono); font-size: 12px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--text);
+}
+.nav-logo, .nav-logo span { color: var(--accent); }
+.nav-back {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: .16em; text-transform: uppercase;
+  color: var(--muted);
+  transition: color .2s;
+}
+.nav-back:hover { color: var(--accent); }
+.nav-back svg { width: 14px; height: 14px; }
+
+/* ─── REVEAL ─── */
+.reveal {
+  opacity: 0; transform: translateY(28px);
+  transition: opacity .7s var(--ease), transform .7s var(--ease);
+}
+.reveal.in { opacity: 1; transform: none; }
+.d1 { transition-delay: .1s; }
+.d2 { transition-delay: .2s; }
+.d3 { transition-delay: .3s; }
+.d4 { transition-delay: .4s; }
+
+/* ─── LABEL ─── */
+.label {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); display: flex; align-items: center; gap: 14px;
+}
+.label::before {
+  content: ''; display: inline-block;
+  width: 28px; height: 1px; background: var(--accent); flex-shrink: 0;
+}
+
+/* ─── HERO ─── */
+.proj-hero {
+  padding-top: var(--nav-h);
+  position: relative; overflow: hidden;
+}
+.hero-img-wrap {
+  width: 100%; height: 90vh; position: relative;
+}
+.hero-img-wrap img {
+  width: 100%; height: 100%; object-fit: cover;
+  object-position: center 40%;
+  filter: brightness(.9);
+}
+.hero-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to top, rgba(13,13,13,.85) 0%, transparent 55%);
+}
+.hero-content {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 60px var(--gutter);
+}
+.hero-client {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: .22em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 16px;
+}
+.hero-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 6vw, 88px);
+  font-weight: 400; letter-spacing: -.03em; line-height: .95;
+  max-width: 800px;
+}
+
+/* ─── META BAR ─── */
+.meta-bar {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 1px; background: var(--border);
+  border-bottom: 1px solid var(--border);
+}
+.meta-cell {
+  background: var(--surface); padding: 28px 32px;
+}
+.meta-label {
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 8px;
+}
+.meta-value {
+  font-family: var(--tight); font-size: 14px;
+  font-weight: 500; color: var(--text);
+}
+
+/* ─── BODY CONTENT ─── */
+.proj-body {
+  max-width: var(--max); margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+/* Two column text blocks */
+.proj-intro {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 80px; padding: 120px 0;
+  border-bottom: 1px solid var(--border);
+}
+.intro-heading {
+  font-family: var(--serif);
+  font-size: clamp(28px, 3vw, 44px);
+  font-weight: 400; letter-spacing: -.02em;
+  line-height: 1.15;
+}
+.intro-heading em { font-style: italic; color: var(--accent); }
+.intro-text {
+  font-size: 16px; line-height: 1.85;
+  color: var(--muted); padding-top: 8px;
+}
+.intro-text p + p { margin-top: 18px; }
+.intro-text strong { color: var(--text); font-weight: 500; }
+.intro-sub {
+  margin-top: 36px; padding-top: 28px;
+  border-top: 1px solid var(--border);
+}
+.intro-sub .label { margin-bottom: 16px; }
+
+/* Text block that sits above an image grid */
+.proj-intro.tight { padding: 100px 0 64px; border-bottom: none; }
+
+/* Logo note */
+.mark-section {
+  padding: 120px 0;
+  border-bottom: 1px solid var(--border);
+}
+.mark-text {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.2vw, 46px);
+  font-weight: 400; letter-spacing: -.02em;
+  line-height: 1.22; max-width: 980px;
+  margin-top: 40px;
+}
+.mark-text em { font-style: italic; color: var(--accent); }
+
+/* ─── IMAGE GRID ─── */
+.grid-section {
+  padding: 0 0 100px;
+  border-bottom: 1px solid var(--border);
+}
+.img-grid { display: grid; gap: 3px; }
+.img-grid + .img-grid { margin-top: 3px; }
+
+.row-2 { grid-template-columns: 1fr 1fr; }
+.row-full { grid-template-columns: 1fr; }
+/* column ratio matches the two image aspect ratios so both sit at the same height */
+.row-nine { grid-template-columns: 1.37fr 1fr; }
+/* single bottle (1380x1536) beside AR phone (974x1246) at equal height */
+.row-ar { grid-template-columns: 1.148fr 1fr; }
+/* radio drawing (676x924), bottle (10x11), map wrap (10x11) at equal height */
+.row-3 { grid-template-columns: 0.732fr 0.909fr 0.909fr; }
+/* nine coasters (815x813) beside coaster pair (1600x1103) at equal height */
+.row-np { grid-template-columns: 1fr 1.45fr; }
+
+.grid-img {
+  overflow: hidden; background: var(--surface);
+  position: relative; cursor: zoom-in;
+}
+.grid-img.paper { background: var(--paper); }
+.grid-img.fill img {
+  position: absolute; inset: 0;
+  object-fit: contain;
+}
+.grid-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform .8s var(--ease);
+}
+.grid-img:hover img { transform: scale(1.03); }
+
+.img-caption {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  padding: 14px 18px;
+  background: linear-gradient(to top, rgba(13,13,13,.85) 0%, transparent 100%);
+  font-family: var(--mono); font-size: 9px;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(240,237,232,.8);
+  opacity: 0; transition: opacity .3s;
+}
+.grid-img:hover .img-caption,
+.grid-img:focus-visible .img-caption { opacity: 1; }
+.grid-img:focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
+
+/* ─── CLOSING STATEMENT ─── */
+.statement-section {
+  padding: 140px 0;
+  border-bottom: 1px solid var(--border);
+}
+.statement {
+  font-family: var(--serif);
+  font-size: clamp(44px, 8vw, 120px);
+  font-weight: 400; letter-spacing: -.035em;
+  line-height: .98; margin-top: 40px;
+}
+.statement em { font-style: italic; color: var(--accent); }
+.statement.sm { font-size: clamp(32px, 5.4vw, 80px); }
+
+/* Imperial Health: design evolution columns */
+.evo {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+  background: var(--border); border: 1px solid var(--border);
+  margin: 0 0 100px;
+}
+.evo-col { background: var(--surface); padding: 40px 36px 44px; }
+.evo-col .label { margin-bottom: 26px; color: var(--text); }
+.evo-col ul { list-style: none; }
+.evo-col li {
+  position: relative; padding-left: 18px;
+  font-size: 15px; line-height: 1.65; color: var(--muted);
+}
+.evo-col li + li { margin-top: 12px; }
+.evo-col li::before {
+  content: ''; position: absolute; left: 0; top: .78em;
+  width: 8px; height: 1px; background: var(--accent);
+}
+
+/* Before / after tag on an image */
+.tag {
+  position: absolute; top: 18px; left: 18px; z-index: 2;
+  font-family: var(--mono); font-size: 9px; letter-spacing: .18em;
+  text-transform: uppercase; padding: 7px 12px;
+  background: rgba(13,13,13,.78); color: var(--text);
+  border: 1px solid var(--border);
+}
+.tag.after { background: var(--accent); color: #0D0D0D; border-color: var(--accent); }
+
+/* mask pouch (1477x1988) beside lotion and box (square) at equal height */
+.row-ml { grid-template-columns: 0.743fr 1fr; }
+
+/* Blackmores: four-step AR flow */
+.evo.four { grid-template-columns: repeat(4, 1fr); }
+.step-no {
+  font-family: var(--serif); font-style: italic;
+  font-size: 44px; line-height: 1; color: var(--accent);
+  margin-bottom: 22px; letter-spacing: -.03em;
+}
+.evo-col h3 {
+  font-family: var(--tight); font-size: 13px; font-weight: 600;
+  letter-spacing: .12em; text-transform: uppercase; margin-bottom: 12px;
+}
+.evo-col p { font-size: 15px; line-height: 1.65; color: var(--muted); }
+
+/* NASUWT: staff ID (1600x1200) beside mugs (1365x911) at equal height */
+.row-id { grid-template-columns: 1.333fr 1.498fr; }
+.grid-img.mult img { mix-blend-mode: multiply; }
+
+/* UX/UI */
+.row-x { grid-template-columns: var(--c); }
+.grid-img.aqua { background: #b9f9fe; }
+.proto { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.proto a { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--text); border: 1px solid var(--border); border-radius: 100px; padding: 13px 22px; transition: border-color .25s, color .25s; }
+.proto a:hover { border-color: var(--accent); color: var(--accent); }
+.pnav { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 16px); z-index: 600; opacity: 0; pointer-events: none; transition: opacity .35s, transform .35s; }
+.pnav.on { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.pnav-btn { display: flex; align-items: center; gap: 12px; padding: 12px 20px; background: rgba(22,22,22,.92); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 100px; color: var(--text); font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; cursor: pointer; white-space: nowrap; }
+.pnav-btn:hover { border-color: var(--accent); }
+.pnav-btn .no { color: var(--accent); }
+.pnav-btn svg { width: 10px; height: 10px; transition: transform .25s; }
+.pnav.open .pnav-btn svg { transform: rotate(180deg); }
+.pnav-list { position: absolute; left: 50%; bottom: calc(100% + 10px); transform: translateX(-50%); min-width: 300px; background: rgba(22,22,22,.97); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border: 1px solid var(--border); padding: 8px; display: none; }
+.pnav.open .pnav-list { display: block; }
+.pnav-list a { display: flex; gap: 16px; padding: 12px 14px; font-family: var(--mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); cursor: pointer; }
+.pnav-list a .no { color: var(--accent); width: 22px; flex: none; }
+.pnav-list a:hover, .pnav-list a.cur { color: var(--text); background: #1c1c1c; }
+.pnav-list a.top { border-top: 1px solid var(--border); margin-top: 6px; padding-top: 16px; }
+@media (max-width: 768px) { .pnav { bottom: 14px; } .pnav-list { min-width: 270px; } }
+
+/* Part divider */
+.part-divider {
+  padding: 120px 0 0;
+}
+.part-no {
+  font-family: var(--serif); font-style: italic;
+  font-size: clamp(64px, 11vw, 160px);
+  letter-spacing: -.04em; line-height: .9;
+  color: var(--accent); margin-top: 28px;
+}
+
+/* ─── NEXT PROJECT ─── */
+.next-link { display: block; border-top: 1px solid var(--border); }
+.next-project {
+  padding: 120px var(--gutter);
+  display: flex; justify-content: space-between;
+  align-items: center; gap: 40px;
+}
+.next-label {
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: .18em; text-transform: uppercase; color: var(--muted);
+  margin-bottom: 16px;
+}
+.next-title {
+  font-family: var(--serif);
+  font-size: clamp(28px, 4vw, 60px);
+  font-weight: 400; letter-spacing: -.03em;
+  transition: color .25s;
+}
+.next-link:hover .next-title { color: var(--accent); }
+.next-arrow {
+  width: 72px; height: 72px; flex-shrink: 0;
+  border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  transition: border-color .25s, transform .4s var(--ease);
+}
+.next-link:hover .next-arrow {
+  border-color: var(--accent); transform: translateX(8px);
+}
+.next-arrow svg { width: 20px; height: 20px; }
+
+/* ─── LIGHTBOX ─── */
+#lightbox {
+  position: fixed; inset: 0; z-index: 9800;
+  background: rgba(13,13,13,.96);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none;
+  transition: opacity .35s var(--ease);
+}
+#lightbox.open { opacity: 1; pointer-events: all; }
+.lb-img-wrap { max-width: 90vw; max-height: 90vh; position: relative; }
+.lb-img-wrap img {
+  max-width: 90vw; max-height: 90vh;
+  width: auto; height: auto; object-fit: contain;
+  transform: scale(.95);
+  transition: transform .4s var(--ease);
+}
+#lightbox.open .lb-img-wrap img { transform: scale(1); }
+.lb-close {
+  position: fixed; top: 28px; right: 40px;
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--muted); cursor: pointer;
+  transition: color .2s;
+}
+.lb-close:hover { color: var(--accent); }
+.lb-nav {
+  position: fixed; top: 50%; transform: translateY(-50%);
+  display: flex; justify-content: space-between;
+  width: 100%; padding: 0 24px; pointer-events: none;
+}
+.lb-btn {
+  pointer-events: all;
+  width: 52px; height: 52px;
+  border: 1px solid var(--border); border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; background: transparent; color: var(--text);
+  transition: border-color .2s, background .2s, color .2s;
+}
+.lb-btn:hover { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+.lb-btn svg { width: 16px; height: 16px; }
+.lb-counter {
+  position: fixed; bottom: 28px; left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--mono); font-size: 10px;
+  letter-spacing: .18em; color: var(--muted);
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 1024px) {
+  .meta-bar { grid-template-columns: repeat(2, 1fr); }
+  .evo.four { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 768px) {
+  .part-divider { padding-top: 80px; }
+  :root { --gutter: 24px; }
+  nav { padding: 0 24px; }
+  .hero-img-wrap { height: 62vh; }
+  .meta-cell { padding: 22px 24px; }
+  .proj-intro { grid-template-columns: 1fr; gap: 32px; padding: 80px 0; }
+  .proj-intro.tight { padding: 72px 0 40px; }
+  .mark-section, .statement-section { padding: 80px 0; }
+  .grid-section { padding-bottom: 72px; }
+  .row-2, .row-nine, .row-ar, .row-3, .row-np, .row-ml, .row-id, .row-x { grid-template-columns: 1fr; }
+  .evo, .evo.four { grid-template-columns: 1fr; }
+  .evo-col { padding: 32px 24px 36px; }
+  .grid-img.fill { aspect-ratio: 676 / 924; }
+  .next-project { flex-direction: column; align-items: flex-start; padding: 80px 24px; }
+  .lb-close { right: 24px; }
+  body { cursor: auto; }
+  #cur, #cur-ring { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  #wipe { display: none; }
+}
+</style>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sanjay">
+<meta property="og:title" content="UX/UI &amp; Product Design · Sanjay">
+<meta property="og:description" content="UX/UI and product design: a rethought banking app, Total wealth management and the Go Where? wayfinding app.">
+<meta property="og:image" content="https://jayxsingapore.github.io/portfolio/share.jpg">
+<meta name="theme-color" content="#C8D400">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230D0D0D'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-size='44' text-anchor='middle' fill='%23C8D400'%3ES%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<div id="wipe"></div>
+<div id="cur"></div>
+<div id="cur-ring"></div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer">
+  <div class="lb-close" id="lbClose" tabindex="0">Close &times;</div>
+  <div class="lb-img-wrap">
+    <img id="lbImg" alt="">
+  </div>
+  <div class="lb-nav">
+    <button class="lb-btn" id="lbPrev" aria-label="Previous image">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button class="lb-btn" id="lbNext" aria-label="Next image">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M6 3L11 8L6 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+  <div class="lb-counter" id="lbCounter">1 / 9</div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="../index.html" class="nav-logo">S<span>anjay</span></a>
+  <a href="../index.html#work" class="nav-back">
+    <svg viewBox="0 0 16 16" fill="none"><path d="M10 3L5 8L10 13" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Back to work
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="proj-hero">
+  <div class="hero-img-wrap">
+    <img src="ux-total-hero.jpg" alt="Two phones showing the Total wealth management app, the log-in screen and the wealth dashboard">
+    <div class="hero-overlay"></div>
+  </div>
+  <div class="hero-content">
+    <p class="hero-client">UX/UI · Product Design</p>
+    <h1 class="hero-title">UX/UI &amp;<br>Product Design</h1>
+  </div>
+</section>
+
+<div class="meta-bar">
+  <div class="meta-cell"><p class="meta-label">Projects</p><p class="meta-value">CIMB · Total · Go Where?</p></div>
+  <div class="meta-cell"><p class="meta-label">Agency</p><p class="meta-value">Independent</p></div>
+  <div class="meta-cell"><p class="meta-label">Market</p><p class="meta-value">Singapore</p></div>
+  <div class="meta-cell"><p class="meta-label">Role</p><p class="meta-value">Design Director</p></div>
+  <div class="meta-cell"><p class="meta-label">Scope</p><p class="meta-value">Product Design, UX Research, UX/UI Systems, Branding</p></div>
+  <div class="meta-cell"><p class="meta-label">Type</p><p class="meta-value">Personal projects</p></div>
+</div>
+
+<div class="proj-body">
+
+  <div class="proj-intro">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Overview</div>
+      <h2 class="intro-heading">Three apps,<br>one <em>approach.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p><strong>Three digital products, each starting from a real frustration and shaped through clear structure and a disciplined visual system.</strong></p>
+        <p>A rethought banking app, a wealth management app that brings every account into one place, and a simpler way to find your way around Singapore.</p>
+
+        <div class="intro-sub">
+          <div class="label">About these projects</div>
+          <p>Total was my UX capstone project at Vertical Institute. CIMB and Go Where? are personal projects.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="part-divider" id="p1">
+    <div class="label reveal">Part I · CIMB</div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <h2 class="intro-heading">Clarity<br>and <em>structure.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p><strong>Redefining the digital banking experience through clarity and structure.</strong></p>
+        <p>A personal project that takes an existing banking app and gives it a new visual language, while revising the user experience to streamline the flow. The simplified steps let you log in and view all of your accounts quickly.</p>
+        <p>Overall, a cleaner, more modern interface with better legibility, built on a disciplined UX and design system approach. A simple grid underpins every screen, keeping alignment and spacing consistent.</p>
+
+        <div class="intro-sub">
+          <div class="label">The impact</div>
+          <p>Streamlined user journeys, improved usability and navigation, and a more coherent digital experience, supporting stronger engagement and adoption.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-x reveal" style="--c:0.585fr 2.080fr">
+      <div class="grid-img paper mult" tabindex="0" data-gallery="main" data-src="cimb-home.jpg" style="aspect-ratio:407/696">
+        <img src="cimb-home.jpg" alt="CIMB Click home screen with a grid overlay and four navigation buttons" loading="lazy">
+        <span class="img-caption">Launch page shows grid and easily found navigation buttons</span>
+      </div>
+      <div class="grid-img paper mult" tabindex="0" data-gallery="main" data-src="cimb-seq.jpg" style="aspect-ratio:1375/661">
+        <img src="cimb-seq.jpg" alt="Four CIMB Click screens: launch, home, Savings and More" loading="lazy">
+        <span class="img-caption">Sequence of screens showing a simple and clean navigation system</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="part-divider" id="p2">
+    <div class="label reveal">Part II · Total, Wealth Management</div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <h2 class="intro-heading">One platform.<br>Total financial <em>clarity.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p><strong>A unified wealth management app that brings banking and investment products into a single, intuitive experience.</strong></p>
+        <p>Branded &lsquo;Total&rsquo; because it connects all of your banking and wealth products, the app simplifies complexity through clear structure, seamless navigation and disciplined design.</p>
+        <p>Total was my UX capstone project at Vertical Institute.</p>
+
+        <div class="intro-sub">
+          <div class="label">The impact</div>
+          <p>Simplified complex financial products into a cohesive experience, improving usability, engagement and cross-product integration.</p>
+        </div>
+        <div class="proto">
+          <a href="https://www.figma.com/proto/d5KIkhhaxRVb3us06VXLuP/TOTAL-SIGN-UP-01?page-id=0%3A1&amp;node-id=1-431&amp;viewport=614%2C599%2C0.03&amp;scaling=scale-down&amp;starting-point-node-id=1%3A431" target="_blank" rel="noopener">View prototype 1, sign-up &nearr;</a>
+          <a href="https://www.figma.com/proto/IC8IM5DgqBuDytc7YDQ5zP/TOTAL-LOG-IN---ADD-BANK-01?page-id=0%3A1&amp;node-id=1-431&amp;viewport=485%2C543%2C0.13&amp;scaling=scale-down&amp;starting-point-node-id=1%3A431&amp;show-proto-sidebar=1" target="_blank" rel="noopener">View prototype 2, log-in &amp; add bank &nearr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">1 · Introduction</div>
+      <h2 class="intro-heading">Why a single<br><em>app?</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>Singaporeans love spending, and love the freebies, gifts and rewards linked to card spend. Most hold accounts with several banks, each offering different rewards, and spend a lot of time on their phones.</p>
+        <p>The challenge: is there a product that consolidates your wealth with a simple solution? The goal: an all-in-one, highly secure, simple mobile app that links banks, credit and debit cards, investments and loans, so you can track your money anytime, anywhere.</p>
+        <p>&lsquo;total&rsquo; lets you add any account from any bank in Singapore, manage budgets and bill payments, and view CPF contributions, investments and home loans too.</p>
+
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-2 reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-assumptions.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-assumptions.jpg" alt="Assumptions slide" loading="lazy">
+        <span class="img-caption">Assumptions</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-challenges.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-challenges.jpg" alt="Challenges and goals slide" loading="lazy">
+        <span class="img-caption">Challenges and goals</span>
+      </div>
+    </div>
+    <div class="img-grid row-full reveal d1">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-concept.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-concept.jpg" alt="Concept slide introducing total" loading="lazy">
+        <span class="img-caption">The concept</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">2 · Research &amp; exploration</div>
+      <h2 class="intro-heading">Listening<br>before <em>drawing.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>Similar products exist on the App Store, but not so much in Singapore, so local and international bank apps were tested to understand navigation, interaction, and button and font sizes.</p>
+        <p>Six people, aged 35 to 60 and from varied backgrounds and life stages, were interviewed in person and over Zoom. The aim was to understand how they see banks, why they choose mobile apps or internet banking, what their pain points are, and whether they would consider an all-in-one wealth management app.</p>
+        <p>The research led to the problem statement: how might we create a simple, convenient and hassle-free, all-in-one wealth management app that connects your banks, credit cards and other financial institutions?</p>
+
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-full reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-competitors.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-competitors.jpg" alt="Competitor research slide showing similar finance apps" loading="lazy">
+        <span class="img-caption">Competitor research</span>
+      </div>
+    </div>
+    <div class="img-grid row-2 reveal d1">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-research.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-research.jpg" alt="User research methodology slide" loading="lazy">
+        <span class="img-caption">User research</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-hmw.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-hmw.jpg" alt="How might we problem statement slide" loading="lazy">
+        <span class="img-caption">How might we</span>
+      </div>
+    </div>
+    <div class="img-grid row-full reveal d1">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-insights.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-insights.jpg" alt="User insights slide of speech bubbles" loading="lazy">
+        <span class="img-caption">User insights: what I heard, what I saw, what I concluded</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Personas</div>
+      <h2 class="intro-heading">Three people,<br>three <em>needs.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>Three personas capture different life stages and goals, from a business owner with a young family, to a first-time buyer saving for a home, to a new father looking to retire early.</p>
+
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-3 reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-persona1.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-persona1.jpg" alt="User persona one, David" loading="lazy">
+        <span class="img-caption">Persona one</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-persona2.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-persona2.jpg" alt="User persona two, Jolene" loading="lazy">
+        <span class="img-caption">Persona two</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-persona3.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-persona3.jpg" alt="User persona three, Raul" loading="lazy">
+        <span class="img-caption">Persona three</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Prioritising</div>
+      <h2 class="intro-heading">From stories<br>to <em>structure.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>MoSCoW card sorting prioritised features of the proposed app from user stories. The site map was developed from those stories and the card sort, and the user flow maps the navigation through the app, a good precursor to the design iterations.</p>
+
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-full reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-moscow.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-moscow.jpg" alt="MoSCoW card sorting slide" loading="lazy">
+        <span class="img-caption">MoSCoW card sorting</span>
+      </div>
+    </div>
+    <div class="img-grid row-full reveal d1">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-sitemap.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-sitemap.jpg" alt="Site map slide" loading="lazy">
+        <span class="img-caption">Site map</span>
+      </div>
+    </div>
+    <div class="img-grid row-full reveal d1">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-userflow.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-userflow.jpg" alt="User flow slide" loading="lazy">
+        <span class="img-caption">User flow</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">3 · Design iterations</div>
+      <h2 class="intro-heading">From sketch<br>to <em>prototype.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>Crazy 8s generated ideas quickly, from no-nonsense cashback to a balance that changes the app&rsquo;s mood. Low-fidelity sketches, made with Miro and Illustrator on the iPad, set the placement of elements and the user flow. Mid-fidelity prototypes in Miro then fixed button sizes, text fields and text sizes.</p>
+        <p>The brand is &lsquo;total&rsquo;: the name signals a complete solution to your wealth needs, and the circle symbolises unity, eternity and continuity. Montserrat was chosen for its easy-to-read characters and numerals, with vibrant, modern colours to stand out from other banking apps.</p>
+
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-full reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-crazy8.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-crazy8.jpg" alt="Crazy 8s idea creation slide" loading="lazy">
+        <span class="img-caption">Crazy 8s idea creation</span>
+      </div>
+    </div>
+    <div class="img-grid row-2 reveal d1">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-lofi1.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-lofi1.jpg" alt="Low-fidelity prototype one" loading="lazy">
+        <span class="img-caption">Low-fidelity I</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-lofi2.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-lofi2.jpg" alt="Low-fidelity prototype two" loading="lazy">
+        <span class="img-caption">Low-fidelity II</span>
+      </div>
+    </div>
+    <div class="img-grid row-full reveal d1">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-midfi.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-midfi.jpg" alt="Mid-fidelity prototype slide" loading="lazy">
+        <span class="img-caption">Mid-fidelity</span>
+      </div>
+    </div>
+    <div class="img-grid row-full reveal d1">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-style.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-style.jpg" alt="Style guide and branding slide" loading="lazy">
+        <span class="img-caption">Style guide and branding</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">High fidelity</div>
+      <h2 class="intro-heading">Two tasks,<br>tested <em>by users.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>The high-fidelity prototypes, built in Figma, let users interact with the app. Task One: sign up as a new user. Task Two: log in, add your HSBC accounts and review your balance.</p>
+        <p>Users found it easy, clear and straightforward, with no negative feedback. Suggestions included larger text for older users, SingPass verification, savings goals for occasions like Christmas and CNY, freezing accounts, and hiding your balance in public.</p>
+
+        <div class="proto">
+          <a href="https://www.figma.com/proto/d5KIkhhaxRVb3us06VXLuP/TOTAL-SIGN-UP-01?page-id=0%3A1&amp;node-id=1-431&amp;viewport=614%2C599%2C0.03&amp;scaling=scale-down&amp;starting-point-node-id=1%3A431" target="_blank" rel="noopener">Prototype 1 &nearr;</a>
+          <a href="https://www.figma.com/proto/IC8IM5DgqBuDytc7YDQ5zP/TOTAL-LOG-IN---ADD-BANK-01?page-id=0%3A1&amp;node-id=1-431&amp;viewport=485%2C543%2C0.13&amp;scaling=scale-down&amp;starting-point-node-id=1%3A431&amp;show-proto-sidebar=1" target="_blank" rel="noopener">Prototype 2 &nearr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-2 reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-hifi1.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-hifi1.jpg" alt="High-fidelity prototype, Task One sign-up" loading="lazy">
+        <span class="img-caption">High-fidelity, Task One</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-test1.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-test1.jpg" alt="User testing feedback for Task One" loading="lazy">
+        <span class="img-caption">Feedback, Task One</span>
+      </div>
+    </div>
+    <div class="img-grid row-2 reveal d1">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-hifi2.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-hifi2.jpg" alt="High-fidelity prototype, Task Two log-in and add accounts" loading="lazy">
+        <span class="img-caption">High-fidelity, Task Two</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-test2.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-test2.jpg" alt="User testing feedback for Task Two" loading="lazy">
+        <span class="img-caption">Feedback, Task Two</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">4 · Conclusions</div>
+      <h2 class="intro-heading">What I would<br><em>do next.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>No one disliked the high-fidelity prototypes, though there are clear areas to improve, such as adding joint accounts, life insurance and CPF. Legibility came up in testing, and the contrast of text against backgrounds is easily solved. Improvements between Task One and Task Two were subtle but noticeable, with changes to buttons, icons, outer margins and colours.</p>
+        <p>Two add-ons would be worth developing: an app colour that senses and matches your mood, and &lsquo;Gift It&rsquo;, which rounds up transactions to the nearest dollar and saves them for special occasions or a chosen charity.</p>
+
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-2 reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-improve.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-improve.jpg" alt="Improvements slide" loading="lazy">
+        <span class="img-caption">Improvements</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="tot-features.jpg" style="aspect-ratio:1600/900">
+        <img src="tot-features.jpg" alt="Features add-ons slide" loading="lazy">
+        <span class="img-caption">Feature add-ons</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="part-divider" id="p3">
+    <div class="label reveal">Part III · Go Where?</div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <h2 class="intro-heading">Simplifying<br>the way <em>there.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p><strong>A wayfinding app, born from frustration with the ones already in use.</strong></p>
+        <p>Go Where? is a personal project that aims to be simpler and more user-friendly through little touches, such as an alarm for when your bus is arriving, and simple navigation tricks too.</p>
+        <p>Clear, quick and intuitive, it is supported by a structured UX framework, a simple grid and a cohesive visual system. Definitely a work in progress, so watch this space.</p>
+
+        <div class="intro-sub">
+          <div class="label">The screens</div>
+          <p>From a home screen of MRT, directions, buses, malls and map, to choosing where you are leaving from and going to, comparing bus journeys by time and fare, and following the route step by step on the map.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-x reveal" style="--c:0.720fr 2.398fr">
+      <div class="grid-img aqua" tabindex="0" data-gallery="main" data-src="gw-hero.jpg" style="aspect-ratio:589/818">
+        <img src="gw-hero.jpg" alt="Go Where? home screen on a tilted phone" loading="lazy">
+        <span class="img-caption">Go Where? home screen</span>
+      </div>
+      <div class="grid-img aqua" tabindex="0" data-gallery="main" data-src="gw-seq.jpg" style="aspect-ratio:1525/636">
+        <img src="gw-seq.jpg" alt="Five Go Where? screens: home, Leaving From, Going To, bus journey options and map" loading="lazy">
+        <span class="img-caption">From search to route, step by step</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="statement-section">
+    <div class="label reveal">In short</div>
+    <p class="statement sm reveal d1">Simple, clear<br><em>and easy to use.</em></p>
+  </div>
+
+</div>
+
+<a href="../nasuwt/" class="next-link">
+  <div class="next-project reveal">
+    <div>
+      <p class="next-label">Next Project</p>
+      <h2 class="next-title">NASUWT<br>Brand Transformation</h2>
+    </div>
+    <div class="next-arrow">
+      <svg viewBox="0 0 20 20" fill="none"><path d="M4 10H16M10 4L16 10L10 16" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</a>
+
+<div class="pnav" id="pnav" role="navigation" aria-label="Project parts">
+  <div class="pnav-list" id="pnavList">
+    <a href="#p1" data-i="0"><span class="no">I</span>CIMB</a>
+    <a href="#p2" data-i="1"><span class="no">II</span>Total, Wealth Management</a>
+    <a href="#p3" data-i="2"><span class="no">III</span>Go Where?</a>
+    <a class="top" href="#" data-top="1"><span class="no">&uarr;</span>Back to top</a>
+  </div>
+  <button class="pnav-btn" id="pnavBtn" type="button" aria-expanded="false"><span class="no" id="pnavNo">&middot;</span><span id="pnavName">Overview</span><svg viewBox="0 0 10 10" fill="none"><path d="M1 7L5 3L9 7" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+<script>
+(function(){
+  var nav=document.getElementById('pnav'),btn=document.getElementById('pnavBtn'),list=document.getElementById('pnavList');
+  var no=document.getElementById('pnavNo'),nm=document.getElementById('pnavName');
+  var N=[['I','CIMB'],['II','Total'],['III','Go Where?']];
+  var links=list.querySelectorAll('a[data-i]');
+  var parts=[1,2,3].map(function(i){return document.getElementById('p'+i);});
+  function update(){
+    nav.classList.toggle('on',window.scrollY>window.innerHeight*0.9);
+    var cur=-1,line=window.innerHeight*0.4;
+    parts.forEach(function(el,i){if(el&&el.getBoundingClientRect().top<line)cur=i;});
+    if(cur<0){no.innerHTML='&middot;';nm.textContent='Overview';}else{no.textContent=N[cur][0];nm.textContent=N[cur][1];}
+    links.forEach(function(a,i){a.classList.toggle('cur',i===cur);});
+  }
+  function close(){nav.classList.remove('open');btn.setAttribute('aria-expanded','false');}
+  btn.addEventListener('click',function(e){e.stopPropagation();var o=nav.classList.toggle('open');btn.setAttribute('aria-expanded',o);});
+  list.addEventListener('click',function(e){
+    var a=e.target.closest('a');if(!a)return;e.preventDefault();close();
+    if(a.dataset.top){window.scrollTo({top:0,behavior:'smooth'});}
+    else{var t=document.getElementById(a.getAttribute('href').slice(1));if(t)window.scrollTo({top:t.getBoundingClientRect().top+window.scrollY+20,behavior:'smooth'});}
+  });
+  document.addEventListener('click',function(e){if(!nav.contains(e.target))close();});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  window.addEventListener('scroll',update,{passive:true});window.addEventListener('resize',update);update();
+})();
+</script>
+
+<script>
+(function() {
+  'use strict';
+
+  /* cursor */
+  var cur = document.getElementById('cur');
+  var ring = document.getElementById('cur-ring');
+  var mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', function(e) {
+    mx = e.clientX; my = e.clientY;
+    cur.style.left = mx + 'px'; cur.style.top = my + 'px';
+  });
+  (function animRing() {
+    rx += (mx - rx) * 0.13; ry += (my - ry) * 0.13;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    requestAnimationFrame(animRing);
+  })();
+  document.querySelectorAll('a, button, .grid-img, .lb-close').forEach(function(el) {
+    el.addEventListener('mouseenter', function() { cur.classList.add('big'); });
+    el.addEventListener('mouseleave', function() { cur.classList.remove('big'); });
+  });
+
+  /* scroll reveal */
+  var io = new IntersectionObserver(function(entries) {
+    entries.forEach(function(e) {
+      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(function(el) { io.observe(el); });
+
+  /* lightbox */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCounter = document.getElementById('lbCounter');
+  var imgs = Array.prototype.slice.call(document.querySelectorAll('[data-gallery="main"]'));
+  var current = 0;
+
+  function show(index) {
+    current = (index + imgs.length) % imgs.length;
+    var el = imgs[current];
+    lbImg.src = el.getAttribute('data-src');
+    lbImg.alt = el.querySelector('img').alt;
+    lbCounter.textContent = (current + 1) + ' / ' + imgs.length;
+  }
+  function openLb(index) {
+    show(index);
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeLb() {
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  imgs.forEach(function(el, i) {
+    el.addEventListener('click', function() { openLb(i); });
+    el.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openLb(i); }
+    });
+  });
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function() { show(current - 1); });
+  document.getElementById('lbNext').addEventListener('click', function() { show(current + 1); });
+  lb.addEventListener('click', function(e) { if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e) {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowRight') show(current + 1);
+    if (e.key === 'ArrowLeft') show(current - 1);
+  });
+})();
+</script>
+</body>
+</html>
