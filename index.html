@@ -175,28 +175,33 @@ nav.solid {
   border: 1px solid rgba(200,212,0,.07);
 }
 
-/* top line */
-.hero-top {
-  display: flex; justify-content: space-between; align-items: center;
-  gap: 24px; margin-bottom: 14px;
-  font-family: var(--mono); font-size: 11px;
-  letter-spacing: .2em; text-transform: uppercase;
+/* status line */
+.hero-canvas { --name-size: clamp(62px, 17.45vw, 400px); }
+.hero-status {
+  color: var(--accent); display: flex; align-items: center; gap: 14px;
+  font-family: var(--mono); font-size: clamp(13px, 1vw, 19px);
+  letter-spacing: .1em; text-transform: uppercase;
+  margin-bottom: 14px;
 }
-.hero-status { color: var(--muted); display: flex; align-items: center; gap: 12px; }
 .hero-status::before {
-  content: ''; width: 8px; height: 8px; border-radius: 50%;
+  content: ''; width: .5em; height: .5em; border-radius: 50%;
   background: var(--accent); flex-shrink: 0;
 }
-.hero-motto { color: var(--text); text-align: right; }
+
+/* name row: SANJAY left, tagline right, sharing one baseline */
+.hero-row {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 32px;
+}
 
 /* the name */
 .hero-name {
   font-family: 'Bodoni Moda', var(--serif);
-  font-size: clamp(62px, 17.45vw, 400px);
+  font-size: var(--name-size);
   font-weight: 600; line-height: .85;
   letter-spacing: -.055em;
   white-space: nowrap;
-  margin: .12em 0 .1em -.03em;
+  margin: .12em 0 0 -.03em;
   padding-bottom: .2em;
   overflow: visible;
 }
@@ -208,25 +213,32 @@ nav.solid {
 .hero-name .char.space { width: .3em; }
 .hero-name .char.visible { opacity: 1; transform: none; }
 .hero-name .char.accent { color: var(--accent); }
+/* optical kerning: pull A and Y in toward J and each other */
+.hero-name .char.kern-a { margin-left: -.10em; }
+.hero-name .char.kern-y { margin-left: -.12em; }
 
-/* descriptor */
-.hero-lower {
-  display: grid; grid-template-columns: 1fr auto;
-  align-items: end; gap: 48px;
-  margin-top: -.5vw;
+/* tagline: right-aligned to the Say Hello box, bottom line on the name's baseline */
+.hero-tagline {
+  font-family: var(--mono); font-weight: 400;
+  font-size: calc(var(--name-size) * .074);
+  line-height: 1.04; letter-spacing: .04em;
+  text-transform: uppercase; text-align: right;
+  color: var(--accent);
+  margin: 0 -.04em calc(var(--name-size) * .249) 0;
   opacity: 0; animation: fadeUp .7s var(--ease) 1.3s forwards;
 }
-.hero-statement {
+
+/* title lockup, directly under the name */
+.hero-title {
   font-family: var(--tight); font-weight: 700;
-  font-size: clamp(24px, 2.9vw, 72px);
-  line-height: 1.05; letter-spacing: -.05em;
+  font-size: calc(var(--name-size) * .17);
+  line-height: 1.02; letter-spacing: -.02em;
+  text-transform: uppercase; color: var(--text);
+  margin-top: calc(var(--name-size) * .02);
+  opacity: 0; animation: fadeUp .7s var(--ease) 1.3s forwards;
 }
-.hero-statement em { font-style: normal; color: var(--accent); }
-.hero-tags {
-  font-family: var(--mono); font-size: 11px;
-  letter-spacing: .16em; text-transform: uppercase;
-  line-height: 1.9; color: var(--muted); max-width: 520px;
-}
+.hero-title span { display: block; }
+.hero-title .accent { color: var(--accent); }
 
 .hero-scroll {
   display: flex; align-items: center; gap: 14px;
@@ -662,12 +674,13 @@ nav.solid {
   nav { padding: 0 24px; }
   .nav-links, .nav-cta { display: none; }
   #hero .hero-canvas { padding: 40px 24px 48px; }
-  .hero-top { flex-direction: column; align-items: flex-start; gap: 8px; font-size: 10px; }
-  .hero-motto { text-align: left; }
-  .hero-tags { font-size: 9px; letter-spacing: .04em; }
-  .hero-name { font-size: 23vw; }
-  .hero-statement { font-size: 21.6px; }
-  .hero-lower { grid-template-columns: 1fr; gap: 28px; }
+  .hero-canvas { --name-size: 23vw; }
+  .hero-status { font-size: 11px; letter-spacing: .12em; }
+  .hero-row { display: contents; }
+  .hero-canvas { display: flex; flex-direction: column; }
+  .hero-name { order: 1; }
+  .hero-title { order: 2; font-size: 21.6px; margin-top: 4px; }
+  .hero-tagline { order: 3; text-align: left; font-size: 11px; margin: 28px 0 0; }
   .hero-ring.r1 { width: 70vh; height: 70vh; right: -40vw; }
   #about, #work, #capabilities, #experience, #contact { padding: 100px 24px; }
   .about-grid { grid-template-columns: 1fr; gap: 48px; }
@@ -732,26 +745,22 @@ nav.solid {
   <div class="hero-ring r2" aria-hidden="true"></div>
   <div class="hero-ring r1" aria-hidden="true"></div>
   <div class="hero-canvas">
-    <div class="hero-top">
-      <p class="hero-status">Singapore &nbsp;•&nbsp; Open to opportunities</p>
-      <p class="hero-motto">Independent thinking. Collective effect.</p>
-    </div>
+    <p class="hero-status">Singapore &nbsp;•&nbsp; Open to opportunities</p>
 
-    <h1 class="hero-name" id="heroName" aria-label="Sanjay">
-      <!-- chars injected by JS -->
-    </h1>
-
-    <div class="hero-lower">
-      <p class="hero-statement">
-        Design Director<br>
-        Building brands with <em>purpose.</em><br>
-        Making ideas impossible to ignore.
-      </p>
-      <p class="hero-tags">
-        Brand &nbsp;•&nbsp; Identity Systems &nbsp;•&nbsp; Digital &amp; UX<br>
-        Creative Direction &nbsp;•&nbsp; Strategy &nbsp;•&nbsp; Craft &nbsp;•&nbsp; Visual Impact
+    <div class="hero-row">
+      <h1 class="hero-name" id="heroName" aria-label="Sanjay">
+        <!-- chars injected by JS -->
+      </h1>
+      <p class="hero-tagline">
+        Building brands with purpose.<br>
+        Making the impossible possible.
       </p>
     </div>
+
+    <p class="hero-title">
+      <span>Creative / Design Director</span>
+      <span class="accent">Brand &amp; Experience</span>
+    </p>
   </div>
 </section>
 
@@ -1179,7 +1188,7 @@ nav.solid {
   var delays = [0, 120, 240, 360, 480, 600];
   for (var i = 0; i < word.length; i++) {
     var ch = word[i];
-    var cls = 'char' + (ch === ' ' ? ' space' : '') + (i < 4 ? ' accent' : '');
+    var cls = 'char' + (ch === ' ' ? ' space' : '') + (i < 4 ? ' accent' : '') + (i === 4 ? ' kern-a' : '') + (i === 5 ? ' kern-y' : '');
     html += '<span class="' + cls + '" data-delay="' + delays[i] + '">' + (ch === ' ' ? '&nbsp;' : ch) + '</span>';
   }
   nameEl.innerHTML = html;
