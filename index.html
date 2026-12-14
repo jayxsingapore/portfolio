@@ -264,6 +264,71 @@ nav.solid {
   to { opacity: 1; transform: translateY(0); }
 }
 
+
+/* ─────────────────────────────────────────
+   AREAS OF EXPERTISE
+───────────────────────────────────────── */
+#expertise { padding: 120px 60px 140px; border-top: 1px solid var(--border); }
+#expertise .section-title em { font-style: italic; color: var(--accent); }
+.ex-grid {
+  margin-top: 72px; max-width: 1500px;
+  display: grid; grid-template-columns: repeat(6, calc(100% / 6.214));
+}
+.ex-col { display: flex; flex-direction: column; align-items: center; min-width: 0; }
+.ex-circle {
+  width: 121.4%; aspect-ratio: 1; border-radius: 50%; flex-shrink: 0;
+  background: rgba(200,212,0,var(--a));
+  border: 1px solid rgba(200,212,0,.85);
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: var(--mono); font-weight: 500; color: var(--text);
+  font-size: clamp(9px, 1.05vw, 17px); letter-spacing: .26em; line-height: 2.2;
+  padding-left: .26em; position: relative;
+}
+.ex-circle span { position: relative; z-index: 1; }
+.ex-tick { display: block; width: 22px; height: 2px; background: var(--accent); margin: 28px 0 22px; }
+.ex-list { list-style: none; text-align: center; width: 100%; }
+.ex-list li {
+  font-family: var(--mono); font-size: clamp(9px, .85vw, 13px);
+  letter-spacing: .12em; text-transform: uppercase; color: var(--text);
+  padding: 8px 0; line-height: 1.35;
+}
+.ex-list small { display: block; font-size: .78em; color: var(--muted); letter-spacing: .14em; margin-top: 3px; }
+/* build animation */
+.ex-grid .ex-circle, .ex-grid .ex-tick, .ex-grid .ex-list li { opacity: 0; }
+.ex-grid .ex-circle { transform: scale(.55); }
+.ex-grid .ex-tick { transform: scaleX(0); }
+.ex-grid .ex-list li { transform: translateY(14px); }
+.ex-grid.in .ex-circle {
+  opacity: 1; transform: none;
+  transition: opacity .8s var(--ease), transform .8s var(--ease);
+  transition-delay: calc(.1s + var(--i) * .5s);
+}
+.ex-grid.in .ex-tick {
+  opacity: 1; transform: none; transform-origin: center;
+  transition: opacity .4s, transform .5s var(--ease);
+  transition-delay: calc(.8s + var(--i) * .5s);
+}
+.ex-grid.in .ex-list li {
+  opacity: 1; transform: none;
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+  transition-delay: calc(.95s + var(--i) * .5s + var(--n) * .07s);
+}
+@media (prefers-reduced-motion: reduce) {
+  .ex-grid .ex-circle, .ex-grid .ex-tick, .ex-grid .ex-list li { opacity: 1; transform: none; transition: none !important; }
+}
+@media (max-width: 1100px) {
+  #expertise { padding: 100px 24px 110px; }
+  .ex-grid { display: block; margin-top: 56px; }
+  .ex-col { flex-direction: row; align-items: center; gap: 20px; position: relative; }
+  .ex-circle { width: 136px; flex: 0 0 136px; font-size: 8px; letter-spacing: .16em; line-height: 2; padding-left: .16em; }
+  .ex-tick { display: none; }
+  .ex-list { text-align: left; }
+  .ex-list li { display: inline; font-size: 9px; letter-spacing: .08em; padding: 0; line-height: 2; }
+  .ex-list li:not(:last-child)::after { content: ' / '; color: var(--accent); }
+  .ex-list small { display: none; }
+  .ex-col { margin-bottom: 14px; }
+}
+
 /* ─────────────────────────────────────────
    ABOUT
 ───────────────────────────────────────── */
@@ -764,6 +829,45 @@ nav.solid {
   </div>
 </section>
 
+<!-- ═══ AREAS OF EXPERTISE ═══ -->
+<section id="expertise">
+  <div class="label reveal">Areas of Expertise / Experience</div>
+  <h2 class="section-title reveal d1">Where the work <em>lives.</em></h2>
+  <div class="ex-grid" id="exGrid">
+    <div class="ex-col" style="--i:0;--a:0.64">
+      <div class="ex-circle"><span>BRAND<br>CREATION<br>&amp; BRANDING</span></div>
+      <i class="ex-tick"></i>
+      <ul class="ex-list"><li>Singapore Airlines<small>multiple</small></li><li>Standard Chartered<small>multiple</small></li><li>NASUWT</li><li>Peccavi</li><li>Imperial Health</li><li>White Restaurant</li><li>Duo Residences</li><li>Affirma Capital</li></ul>
+    </div>
+    <div class="ex-col" style="--i:1;--a:0.52">
+      <div class="ex-circle"><span>PACKAGING</span></div>
+      <i class="ex-tick"></i>
+      <ul class="ex-list"><li>Imperial Health</li><li>White Restaurant</li><li>Guinness</li><li>Glenfiddich</li><li>Blackmores</li><li>Pernod Ricard</li><li>Peccavi</li><li>United Distillers</li><li>JTI</li></ul>
+    </div>
+    <div class="ex-col" style="--i:2;--a:0.41">
+      <div class="ex-circle"><span>INTEGRATED<br>CAMPAIGNS</span></div>
+      <i class="ex-tick"></i>
+      <ul class="ex-list"><li>Singapore Airlines<small>Premium Economy + A350 launches</small></li><li>Standard Chartered</li><li>NASUWT</li><li>Guinness</li><li>Edelweiss</li><li>Property Guru Finance</li><li>Spotify</li><li>JTI</li></ul>
+    </div>
+    <div class="ex-col" style="--i:3;--a:0.31">
+      <div class="ex-circle"><span>EXHIBITION<br>&amp; RETAIL</span></div>
+      <i class="ex-tick"></i>
+      <ul class="ex-list"><li>Singapore Airlines<small>multiple</small></li><li>Standard Chartered</li><li>NASUWT</li><li>Hendrick&#39;s</li><li>JTI</li><li>Grab</li><li>Diageo<small>various brands</small></li></ul>
+    </div>
+    <div class="ex-col" style="--i:4;--a:0.22">
+      <div class="ex-circle"><span>SHOPPER<br>MARKETING<br>&amp; POS</span></div>
+      <i class="ex-tick"></i>
+      <ul class="ex-list"><li>Imperial Health</li><li>White Restaurant</li><li>Midea Electronics</li><li>Philips</li><li>Sony</li><li>Molfix</li><li>Pernod Ricard</li><li>McVitie&#39;s</li><li>JTI</li></ul>
+    </div>
+    <div class="ex-col" style="--i:5;--a:0.13">
+      <div class="ex-circle"><span>DIGITAL<br>WEBSITE<br>FILM / VIDEO</span></div>
+      <i class="ex-tick"></i>
+      <ul class="ex-list"><li>Singapore Airlines<small>multiple</small></li><li>NASUWT</li><li>Guinness</li><li>Edelweiss</li><li>Property Guru Finance</li><li>Parxl</li><li>Smartly</li><li>Affirma Capital</li></ul>
+    </div>
+  </div>
+</section>
+
+
 <!-- ════════════════════════════════════════
      ABOUT
 ════════════════════════════════════════ -->
@@ -1212,6 +1316,19 @@ nav.solid {
     });
   }, { threshold: 0.1 });
   revealEls.forEach(function(el) { io.observe(el); });
+
+
+  /* ── expertise build-on-scroll ── */
+  (function(){
+    var g = document.getElementById('exGrid'); if (!g) return;
+    g.querySelectorAll('.ex-list').forEach(function(ul){
+      ul.querySelectorAll('li').forEach(function(li,n){ li.style.setProperty('--n', n); });
+    });
+    var o = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting) { g.classList.add('in'); o.disconnect(); } });
+    }, { threshold: 0.15 });
+    o.observe(g);
+  })();
 
   /* ── horizontal drag scroll on experience ── */
   var scroller = document.getElementById('expScroll');
