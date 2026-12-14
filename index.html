@@ -503,7 +503,7 @@ nav.solid {
 .marquee-inner {
   display: flex; gap: 0;
   width: max-content;
-  animation: marquee 28s linear infinite;
+  animation: marquee 52s linear infinite;
 }
 @keyframes marquee {
   from { transform: translateX(0); }
@@ -875,9 +875,10 @@ nav.solid {
   <div class="about-grid">
     <div>
       <div class="label reveal">About</div>
-      <div class="about-text reveal d1">
+      <h2 class="section-title reveal d1" style="margin-top:24px">I'm Sanjay</h2>
+      <div class="about-text reveal d2">
         <p>
-          I'm <strong>Sanjay</strong>, a Strategic Brand &amp; Identity Systems Designer based in Singapore. I build visual systems for corporate and institutional organisations, from global airlines and banks to national trade unions.
+          A Strategic Brand &amp; Identity Systems Designer based in Singapore. I build visual systems for corporate and institutional organisations, from global airlines and banks to national trade unions.
         </p>
         <p>
           My practice sits at the intersection of <strong>brand strategy and disciplined visual craft</strong>. I translate positioning into cohesive identity architectures: logo systems, typographic frameworks, colour structures, and the governance guidelines that make them hold at scale.
@@ -888,7 +889,7 @@ nav.solid {
       </div>
     </div>
     <div>
-      <div class="about-pull reveal d2">
+      <div class="about-pull reveal d3">
         <p class="pull-quote">
           "The best brands don't just look good; they make the right argument, every single time, without saying a word."
         </p>
@@ -904,7 +905,7 @@ nav.solid {
 <section id="work">
   <div class="work-head reveal">
     <div>
-      <div class="label">Selected Work</div>
+      <div class="label">Selected Clients</div>
       <h2 class="section-title" style="margin-top:20px">Work</h2>
     </div>
     <span class="work-count">008 Selected</span>
@@ -1078,24 +1079,40 @@ nav.solid {
     <div class="marquee-inner" id="marqueeInner">
       <!-- set A Clients -->
       <span class="marquee-item client"><span class="sep">✦</span>Singapore Airlines</span>
-      <span class="marquee-item client"><span class="sep">✦</span>Standard Chartered Bank</span>
+      <span class="marquee-item client"><span class="sep">✦</span>Standard Chartered</span>
       <span class="marquee-item client"><span class="sep">✦</span>Peccavi Wines</span>
       <span class="marquee-item client"><span class="sep">✦</span>Midea Electronics</span>
       <span class="marquee-item client"><span class="sep">✦</span>Imperial Health</span>
       <span class="marquee-item client"><span class="sep">✦</span>White Restaurant</span>
       <span class="marquee-item client"><span class="sep">✦</span>NASUWT</span>
+      <span class="marquee-item client"><span class="sep">✦</span>William Grant &amp; Sons</span>
+      <span class="marquee-item client"><span class="sep">✦</span>Philips</span>
+      <span class="marquee-item client"><span class="sep">✦</span>Sony</span>
+      <span class="marquee-item client"><span class="sep">✦</span>Smartly</span>
+      <span class="marquee-item client"><span class="sep">✦</span>Diageo</span>
+      <span class="marquee-item client"><span class="sep">✦</span>McVitie's</span>
+      <span class="marquee-item client"><span class="sep">✦</span>APB</span>
+      <span class="marquee-item client"><span class="sep">✦</span>P&amp;G</span>
       <span class="marquee-item agency"><span class="sep">✦</span>TBWA\</span>
       <span class="marquee-item agency"><span class="sep">✦</span>Ogilvy</span>
       <span class="marquee-item agency"><span class="sep">✦</span>Publicis</span>
       <span class="marquee-item agency"><span class="sep">✦</span>The Teeth</span>
       <!-- set B (duplicate for seamless loop) -->
       <span class="marquee-item client"><span class="sep">✦</span>Singapore Airlines</span>
-      <span class="marquee-item client"><span class="sep">✦</span>Standard Chartered Bank</span>
+      <span class="marquee-item client"><span class="sep">✦</span>Standard Chartered</span>
       <span class="marquee-item client"><span class="sep">✦</span>Peccavi Wines</span>
       <span class="marquee-item client"><span class="sep">✦</span>Midea Electronics</span>
       <span class="marquee-item client"><span class="sep">✦</span>Imperial Health</span>
       <span class="marquee-item client"><span class="sep">✦</span>White Restaurant</span>
       <span class="marquee-item client"><span class="sep">✦</span>NASUWT</span>
+      <span class="marquee-item client"><span class="sep">✦</span>William Grant &amp; Sons</span>
+      <span class="marquee-item client"><span class="sep">✦</span>Philips</span>
+      <span class="marquee-item client"><span class="sep">✦</span>Sony</span>
+      <span class="marquee-item client"><span class="sep">✦</span>Smartly</span>
+      <span class="marquee-item client"><span class="sep">✦</span>Diageo</span>
+      <span class="marquee-item client"><span class="sep">✦</span>McVitie's</span>
+      <span class="marquee-item client"><span class="sep">✦</span>APB</span>
+      <span class="marquee-item client"><span class="sep">✦</span>P&amp;G</span>
       <span class="marquee-item agency"><span class="sep">✦</span>TBWA\</span>
       <span class="marquee-item agency"><span class="sep">✦</span>Ogilvy</span>
       <span class="marquee-item agency"><span class="sep">✦</span>Publicis</span>
@@ -1325,8 +1342,11 @@ nav.solid {
       ul.querySelectorAll('li').forEach(function(li,n){ li.style.setProperty('--n', n); });
     });
     var o = new IntersectionObserver(function(es){
-      es.forEach(function(e){ if (e.isIntersecting) { g.classList.add('in'); o.disconnect(); } });
-    }, { threshold: 0.15 });
+      es.forEach(function(e){
+        if (e.intersectionRatio >= 0.15) g.classList.add('in');
+        else if (e.intersectionRatio === 0) g.classList.remove('in');   /* reset once fully out of view so it replays */
+      });
+    }, { threshold: [0, 0.15] });
     o.observe(g);
   })();
 
