@@ -319,14 +319,15 @@ nav.solid {
 @media (max-width: 1100px) {
   #expertise { padding: 100px 24px 110px; }
   .ex-grid { display: block; margin-top: 56px; }
-  .ex-col { flex-direction: row; align-items: center; gap: 20px; position: relative; }
+  /* circles stack and overlap like the desktop row; list sits beside each circle */
+  .ex-col { flex-direction: row; align-items: center; gap: 18px; position: relative; margin-bottom: -22px; }
+  .ex-col:last-child { margin-bottom: 0; }
   .ex-circle { width: 136px; flex: 0 0 136px; font-size: 8px; letter-spacing: .16em; line-height: 2; padding-left: .16em; }
   .ex-tick { display: none; }
-  .ex-list { text-align: left; }
-  .ex-list li { display: inline; font-size: 9px; letter-spacing: .08em; padding: 0; line-height: 2; }
-  .ex-list li:not(:last-child)::after { content: ' / '; color: var(--accent); }
+  .ex-list { text-align: left; font-size: 8.5px; line-height: 1.5; letter-spacing: .06em; }
+  .ex-list li { display: inline; font-size: inherit; letter-spacing: inherit; padding: 0; line-height: inherit; }
+  .ex-list li:not(:last-child)::after { content: '\00a0/ '; color: var(--accent); }
   .ex-list small { display: none; }
-  .ex-col { margin-bottom: 14px; }
 }
 
 /* ─────────────────────────────────────────
@@ -1246,11 +1247,7 @@ nav.solid {
     </div>
 
     <footer class="site-footer reveal d4">
-      <p class="footer-copy">© 2025 Sanjay. All rights reserved.</p>
-      <p class="footer-loc">
-        <span class="loc-pulse" aria-hidden="true"></span>
-        Singapore, SG &nbsp;·&nbsp; Available for select projects
-      </p>
+      <p class="footer-copy">© 2026 Sanjay. All rights reserved.</p>
     </footer>
   </div>
 </section>
