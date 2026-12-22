@@ -146,6 +146,7 @@ nav {
   color: var(--accent); margin-bottom: 16px;
   text-shadow: 0 0 14px rgba(0,0,0,.55);
 }
+.hero-title em { font-style: italic; color: var(--accent); }
 .hero-title {
   font-family: var(--serif);
   font-size: clamp(36px, 6vw, 88px);
@@ -355,6 +356,22 @@ nav {
 .ref-note strong { color: var(--text); font-weight: 500; }
 .ref-note p { font-size: 15px; line-height: 1.8; color: var(--muted); max-width: 480px; }
 
+
+/* Banter posters */
+.banter-bar { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-bottom:24px; }
+.banter-note { font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+.banter-toggle { font-family:var(--mono); font-size:10px; letter-spacing:.16em; text-transform:uppercase; color:var(--text); background:transparent; border:1px solid var(--border); padding:9px 16px; cursor:pointer; }
+.banter-toggle:hover, .banter-toggle:focus-visible { border-color:var(--accent); color:var(--accent); outline:none; }
+.banter-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:28px 20px; }
+.bp { position:relative; display:block; width:100%; aspect-ratio:1861/2631; padding:0; border:0; background:#111; overflow:hidden; cursor:pointer; }
+.bp:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.bp img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; opacity:0; transform:translateY(5%) scale(1.03); transition:opacity .35s ease, transform .5s cubic-bezier(.2,.9,.3,1); }
+.bp img.on { opacity:1; transform:none; z-index:2; }
+.bp img.out { opacity:0; transform:translateY(-4%); z-index:1; }
+.bp-meta { display:flex; justify-content:space-between; margin-top:12px; font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
+@media (prefers-reduced-motion: reduce) { .bp img { transition:none; transform:none; } }
+@media (max-width:768px) { .banter-grid { grid-template-columns:repeat(2,1fr); gap:24px 14px; } .banter-bar { flex-direction:column; align-items:flex-start; gap:14px; } }
+
 /* ─── NEXT PROJECT ─── */
 .next-link { display: block; border-top: 1px solid var(--border); }
 .next-project {
@@ -511,7 +528,7 @@ nav {
   </div>
   <div class="hero-content">
     <p class="hero-client">NASUWT · The Teachers&rsquo; Union</p>
-    <h1 class="hero-title">A Legacy Brand,<br>Repositioned</h1>
+    <h1 class="hero-title">A Legacy Brand,<br><em>Repositioned</em></h1>
   </div>
 </section>
 
@@ -543,35 +560,14 @@ nav {
   </div>
   <div class="proj-intro tight">
     <div class="reveal">
-      <div class="label" style="margin-bottom:28px">Identity &amp; stationery</div>
-      <h2 class="intro-heading">A new signature,<br>in <em>everyday use.</em></h2>
-    </div>
-    <div class="reveal d1">
-      <div class="intro-text">
-        <p>The refreshed NASUWT, The Teachers&rsquo; Union signature carries the union&rsquo;s heritage into a more contemporary, recognisable mark, applied consistently from the first letterhead onward.</p>
-      </div>
-    </div>
-  </div>
-  <div class="grid-section">
-    <div class="img-grid row-full reveal">
-      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-letterheads-v4.jpg" style="aspect-ratio:1782/1188">
-        <span class="tag">Before</span>
-        <span class="tag after" style="left:auto;right:18px">After</span>
-        <img src="nasuwt-letterheads-v4.jpg" alt="NASUWT letterheads, the previous design on the left and the new design on the right" loading="lazy">
-        <span class="img-caption">Letterhead, before (left) and after (right)</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="proj-intro tight">
-    <div class="reveal">
       <div class="label" style="margin-bottom:28px">Brand architecture</div>
       <h2 class="intro-heading">From many logos,<br>to <em>one system.</em></h2>
     </div>
     <div class="reveal d1">
       <div class="intro-text">
-        <p><strong>Before:</strong> chaotic, uncontrolled and unchecked, with each logo version different from the next.</p>
-        <p><strong>After:</strong> streamlined, organised and professional. One master brand, with the nations, regions and islands each following the same structure.</p>
+        <p><strong>NASUWT Brand Architecture &amp; Logo Rationalisation</strong></p>
+        <p>An audit of the existing NASUWT identity revealed a fragmented collection of regional and national logos, with inconsistent typography, colour palettes and layouts. The lack of a unified approach had resulted in a disjointed brand presence across the organisation.</p>
+        <p>The solution was to establish a <strong>single master brand</strong> and create a structured identity system for the four nations, English regions and island associations. Each variation was derived from the master logo, following a consistent framework that brought <strong>clarity, cohesion and recognition</strong> across the entire organisation.</p>
       </div>
     </div>
   </div>
@@ -594,12 +590,35 @@ nav {
 
   <div class="proj-intro tight">
     <div class="reveal">
-      <div class="label" style="margin-bottom:28px">Membership experience</div>
-      <h2 class="intro-heading">A first impression,<br>for <em>every member.</em></h2>
+      <div class="label" style="margin-bottom:28px">Identity &amp; stationery</div>
+      <h2 class="intro-heading">A new signature,<br>in <em>everyday use.</em></h2>
     </div>
     <div class="reveal d1">
       <div class="intro-text">
-        <p>A <strong>colour-coded membership system,</strong> from the card to the welcome pack, giving every member type a clear identity and a consistent first impression.</p>
+        <p>The refreshed NASUWT, The Teachers&rsquo; Union signature carries the union&rsquo;s heritage into a more contemporary, recognisable mark, applied consistently from the first letterhead onward.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-full reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-letterheads-v4.jpg" style="aspect-ratio:1782/1188">
+        <span class="tag">Before</span>
+        <span class="tag after" style="left:auto;right:18px">After</span>
+        <img src="nasuwt-letterheads-v4.jpg" alt="NASUWT letterheads, the previous design on the left and the new design on the right" loading="lazy">
+        <span class="img-caption">Letterhead, before (left) and after (right)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Membership experience</div>
+      <h2 class="intro-heading">A first impression<br>for <em>every member.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>A <strong>colour-coded membership system,</strong> creating a distinct identity for each member category, from student and full membership to retired members. Each card was given its own colour treatment, making membership more recognisable and personal.</p>
+        <p>Developed ahead of the wider brand identity, the system introduced a more considered and engaging approach to membership, moving away from the previous generic, one-size-fits-all card.</p>
       </div>
     </div>
   </div>
@@ -620,6 +639,21 @@ nav {
         <span class="img-caption">Membership cards for every member type</span>
       </div>
     </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Welcome pack</div>
+      <h2 class="intro-heading">A more considered<br><em>welcome experience.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>Previously, membership cards were simply attached to a standard letter and sent in a DL envelope. I redesigned the entire delivery experience, introducing a <strong>dedicated welcome folder</strong> with the membership card prominently presented on the front.</p>
+        <p>Inside, a series of separate information leaflets provided relevant guidance and resources tailored to each membership category. The <strong>modular approach</strong> also made content easier and more cost-effective to update, without having to reproduce the entire pack.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
     <div class="img-grid row-full reveal d1">
       <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-pack-closed-v2.jpg" style="aspect-ratio:1600/1066">
         <img src="nasuwt-pack-closed-v2.jpg" alt="NASUWT welcome pack mailer, front and back" loading="lazy">
@@ -647,7 +681,7 @@ nav {
     </div>
     <div class="reveal d1">
       <div class="intro-text">
-        <p>A playful, hand-crafted voice for those at the start of their careers. The <strong>Student Teacher Handbook</strong> and the <strong>Starting Out Guide for New Teachers</strong> sit within the same system, with a character of their own.</p>
+        <p>A playful, hand-crafted identity for those at the start of their teaching careers. The <strong>Student Teacher Handbook</strong> and <strong>Starting Out Guide for New Teachers</strong> were brought together under a distinctive visual language, with a personality and character of their own.</p>
       </div>
     </div>
   </div>
@@ -658,7 +692,7 @@ nav {
     </div>
     <div class="ref-note">
       <div class="label">Before</div>
-      <p>Previous handbooks, lacked consistency and synergy with the rest of the recruitment collateral. Each is treated differently, one without any branding.</p>
+      <p>Previous handbooks lacked consistency and a clear connection to the wider recruitment identity. Each publication had a different look and feel, with little visual continuity and no established branding.</p>
     </div>
   </div>
   <div class="grid-section">
@@ -672,9 +706,122 @@ nav {
   <div class="ref-row reveal" style="grid-template-columns:1fr;padding-top:40px">
     <div class="ref-note">
       <div class="label">After</div>
-      <p style="max-width:640px">There was an opportunity to create something special and unique for new teachers.</p>
-      <p style="max-width:640px;margin-top:18px">I developed and created the ‘<strong>Awesome Teacher</strong>’ identifier that works alongside the <strong>master brand</strong>.</p>
-      <p style="max-width:640px;margin-top:18px">I wanted potential teachers to be <strong>proud</strong> of what they’re embarking on, and excited to be part of <strong>something special</strong>. <strong>Awesome Teacher</strong> brings positivity and a sense of <strong>belonging</strong>.</p>
+      <p style="max-width:640px">There was an opportunity to create something more distinctive for those embarking on a career in teaching.</p>
+      <p style="max-width:640px;margin-top:18px">I conceived the <strong>Awesome Teacher</strong> concept, developing both the name and visual identity as a complementary sub-identity to the <strong>NASUWT master brand</strong>, giving these publications a recognisable voice and personality of their own.</p>
+      <p style="max-width:640px;margin-top:18px">Through expressive typography, vibrant colours, layered textures and playful graphic treatments, the identity celebrates <strong>individuality and diversity</strong>, reflecting the backgrounds and experiences of the next generation of teachers.</p>
+      <p style="max-width:640px;margin-top:18px">More than just a visual identity, Awesome Teacher was designed to <strong>inspire pride</strong>, create a <strong>sense of belonging</strong> and make new teachers feel part of something special from the very beginning.</p>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Merchandise</div>
+      <h2 class="intro-heading">More<br><em>Awesomeness.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>The identity extended beyond print into a range of <strong>colourful recruitment merchandise,</strong> including drawstring bags, water bottles and pens.</p>
+        <p>Designed to bring the Awesome Teacher personality into the real world, the items became popular giveaways at recruitment events, helping build awareness, encourage engagement and give prospective teachers something memorable to take away.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-full reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-awesome-merch.jpg" style="aspect-ratio:2576/1718">
+        <img src="nasuwt-awesome-merch.jpg" alt="Awesome Teacher merchandise: coloured water bottles, pens and drawstring bags" loading="lazy">
+        <span class="img-caption">Awesome Teacher recruitment merchandise</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Campaign</div>
+      <h2 class="intro-heading">Stamp it out.<br><em>Now.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p><strong>Banter Ads: Challenging Workplace Attitudes</strong></p>
+        <p>What is often dismissed as harmless banter can have a very real impact. The brief was to challenge casual discrimination and inappropriate workplace comments, raising awareness of eight key issues: racism, sexism, misogynoir, ageism, disablism, homophobia, transphobia and Islamophobia.</p>
+        <p>I played a <strong>leading role</strong> in developing both the campaign concept and messaging, writing the majority of the copy in collaboration with stakeholders. The creative approach used <strong>provocative, recognisable statements</strong> to confront everyday attitudes and challenge the idea that such comments are simply part of workplace culture.</p>
+        <p>The bold, typography-led execution deliberately avoided imagery, allowing the language to take centre stage. A distinctive speech-bubble device echoed the square geometry of the NASUWT identity, while the primary and secondary brand colour palettes gave each message its own visual impact. A consistent, uncompromising call to action (<strong>STAMP IT OUT. NOW.</strong>) brought the campaign together.</p>
+        <p>Designed for distribution across union offices, events and the wider membership, the campaign took a direct, accessible message beyond headquarters and into workplaces across the union.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="banter reveal">
+      <div class="banter-bar">
+        <p class="banter-note">Eight issues, many statements. Tap a poster for the next one.</p>
+        <button type="button" class="banter-toggle" aria-pressed="false">Pause</button>
+      </div>
+      <div class="banter-grid">
+      <div class="bp-item">
+        <button type="button" class="bp" aria-label="Racism poster. Show the next statement">
+          <img class="on" src="nasuwt-banter-racism-1.jpg" alt="Banter poster, racism: Check out my tan. I&rsquo;m almost as dark as you!" loading="lazy">
+          <img data-src="nasuwt-banter-racism-2.jpg" alt="Banter poster, racism: I can&rsquo;t pronounce that. Have you got a nickname I can use instead?">
+          <img data-src="nasuwt-banter-racism-3.jpg" alt="Banter poster, racism: Where are you from? No, I mean where are you really from?">
+        </button>
+        <p class="bp-meta"><span>Racism</span><span class="bp-count">1 / 3</span></p>
+      </div>
+      <div class="bp-item">
+        <button type="button" class="bp" aria-label="Disablism poster. Show the next statement">
+          <img class="on" src="nasuwt-banter-disablism-1.jpg" alt="Banter poster, disablism: They don&rsquo;t look disabled to me!" loading="lazy">
+          <img data-src="nasuwt-banter-disablism-2.jpg" alt="Banter poster, disablism: Are they a special case or something?">
+          <img data-src="nasuwt-banter-disablism-3.jpg" alt="Banter poster, disablism: Everybody gets tired, but the rest of us don&rsquo;t call it a disability.">
+          <img data-src="nasuwt-banter-disablism-4.jpg" alt="Banter poster, disablism: Not another one! Everyone thinks they&rsquo;re autistic or ADHD these days.">
+        </button>
+        <p class="bp-meta"><span>Disablism</span><span class="bp-count">1 / 4</span></p>
+      </div>
+      <div class="bp-item">
+        <button type="button" class="bp" aria-label="Islamophobia poster. Show the next statement">
+          <img class="on" src="nasuwt-banter-islamophobia-1.jpg" alt="Banter poster, islamophobia: You&rsquo;re not like other Muslims; you&rsquo;re so modern." loading="lazy">
+          <img data-src="nasuwt-banter-islamophobia-2.jpg" alt="Banter poster, islamophobia: Are you forced to wear that thing on your head?">
+          <img data-src="nasuwt-banter-islamophobia-3.jpg" alt="Banter poster, islamophobia: Why do you oppress women?">
+        </button>
+        <p class="bp-meta"><span>Islamophobia</span><span class="bp-count">1 / 3</span></p>
+      </div>
+      <div class="bp-item">
+        <button type="button" class="bp" aria-label="Ageism poster. Show the next statement">
+          <img class="on" src="nasuwt-banter-ageism-1.jpg" alt="Banter poster, ageism: I don&rsquo;t care if he&rsquo;s qualified; I can&rsquo;t take that child in a suit seriously!" loading="lazy">
+          <img data-src="nasuwt-banter-ageism-2.jpg" alt="Banter poster, ageism: She looks like a baby! There&rsquo;s no way she&rsquo;s experienced enough.">
+          <img data-src="nasuwt-banter-ageism-3.jpg" alt="Banter poster, ageism: Looks like someone&rsquo;s having another senior moment.">
+        </button>
+        <p class="bp-meta"><span>Ageism</span><span class="bp-count">1 / 3</span></p>
+      </div>
+      <div class="bp-item">
+        <button type="button" class="bp" aria-label="Transphobia poster. Show the next statement">
+          <img class="on" src="nasuwt-banter-transphobia-1.jpg" alt="Banter poster, transphobia: You&rsquo;re either born a man or a woman. That&rsquo;s just science!" loading="lazy">
+          <img data-src="nasuwt-banter-transphobia-2.jpg" alt="Banter poster, transphobia: They haven&rsquo;t had the op have they?">
+          <img data-src="nasuwt-banter-transphobia-3.jpg" alt="Banter poster, transphobia: You don&rsquo;t sound like a woman.">
+        </button>
+        <p class="bp-meta"><span>Transphobia</span><span class="bp-count">1 / 3</span></p>
+      </div>
+      <div class="bp-item">
+        <button type="button" class="bp" aria-label="Sexism poster. Show the next statement">
+          <img class="on" src="nasuwt-banter-sexism-1.jpg" alt="Banter poster, sexism: Maternity leave again? I&rsquo;d love to have paid time off to do nothing." loading="lazy">
+          <img data-src="nasuwt-banter-sexism-2.jpg" alt="Banter poster, sexism: Did you hear how she spoke to me? Someone&rsquo;s hormonal.">
+          <img data-src="nasuwt-banter-sexism-3.jpg" alt="Banter poster, sexism: Any plans to get married and start a family?">
+          <img data-src="nasuwt-banter-sexism-4.jpg" alt="Banter poster, sexism: Stop touching your stomach? I only wanted to feel the baby move.">
+        </button>
+        <p class="bp-meta"><span>Sexism</span><span class="bp-count">1 / 4</span></p>
+      </div>
+      <div class="bp-item">
+        <button type="button" class="bp" aria-label="Misogynoir poster. Show the next statement">
+          <img class="on" src="nasuwt-banter-misogynoir-1.jpg" alt="Banter poster, misogynoir: What do you mean I can&rsquo;t touch it? It&rsquo;s only hair!" loading="lazy">
+          <img data-src="nasuwt-banter-misogynoir-2.jpg" alt="Banter poster, misogynoir: She&rsquo;s using the race card again.">
+          <img data-src="nasuwt-banter-misogynoir-3.jpg" alt="Banter poster, misogynoir: You&rsquo;re quite pretty for a black girl.">
+        </button>
+        <p class="bp-meta"><span>Misogynoir</span><span class="bp-count">1 / 3</span></p>
+      </div>
+      <div class="bp-item">
+        <button type="button" class="bp" aria-label="Homophobia poster. Show the next statement">
+          <img class="on" src="nasuwt-banter-homophobia-1.jpg" alt="Banter poster, homophobia: He has a girlfriend? Thought he was gay." loading="lazy">
+          <img data-src="nasuwt-banter-homophobia-2.jpg" alt="Banter poster, homophobia: With that hairstyle, she&rsquo;s definitely batting for the other side.">
+        </button>
+        <p class="bp-meta"><span>Homophobia</span><span class="bp-count">1 / 2</span></p>
+      </div>
+      </div>
     </div>
   </div>
 
@@ -685,7 +832,42 @@ nav {
     </div>
     <div class="reveal d1">
       <div class="intro-text">
-        <p>The <strong>Format</strong> magazine for retired members and <strong>Teaching Today</strong> for members, each brought into the same visual system.</p>
+        <p><strong>Teaching Today</strong> for members and <strong>Format</strong> for retired members, each brought into the same visual system.</p>
+      </div>
+    </div>
+  </div>
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Teaching Today</div>
+      <h2 class="intro-heading">Editorial<br><em>Redesign.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>Published three times a year and reaching approximately <strong>200,000 NASUWT members,</strong> Teaching Today is the union&rsquo;s members&rsquo; magazine. Covering a broad range of topics, from teaching practice and professional development to education policy, classroom experiences and issues affecting the teaching profession, it provides members with relevant insight, practical advice and up-to-date information.</p>
+        <p>The redesign introduced a more contemporary, confident editorial identity, bringing greater clarity, consistency and visual impact to the publication while retaining its role as an informative and engaging resource for members.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-full reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-teaching-mock.jpg" style="aspect-ratio:2576/1717">
+        <span class="tag">Before</span>
+        <span class="tag after" style="left:auto;right:18px">After</span>
+        <img src="nasuwt-teaching-mock.jpg" alt="Teaching Today magazine, the previous cover on the left and the new cover on the right" loading="lazy">
+        <span class="img-caption">Teaching Today, before (left) and after (right)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Format</div>
+      <h2 class="intro-heading">Editorial<br><em>Redesign.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>Distributed to approximately <strong>5,000 retired NASUWT members,</strong> Format is a community-focused magazine featuring member stories, personal experiences, travel, social activities and news relevant to retired members.</p>
+        <p>The redesign encompassed both the <strong>FRMA logo</strong> and the magazine&rsquo;s overall visual identity, introducing a more contemporary, confident editorial style with improved typography, structure and visual consistency, while retaining a connection to the wider NASUWT brand.</p>
       </div>
     </div>
   </div>
@@ -696,14 +878,6 @@ nav {
         <span class="tag" style="left:auto;right:18px">Before</span>
         <img src="nasuwt-format-mock.jpg" alt="Format magazine, the new cover on the left and the previous newsletter on the right" loading="lazy">
         <span class="img-caption">Format, after (left) and before (right)</span>
-      </div>
-    </div>
-    <div class="img-grid row-full reveal d1">
-      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-teaching-mock.jpg" style="aspect-ratio:2576/1717">
-        <span class="tag">Before</span>
-        <span class="tag after" style="left:auto;right:18px">After</span>
-        <img src="nasuwt-teaching-mock.jpg" alt="Teaching Today magazine, the previous cover on the left and the new cover on the right" loading="lazy">
-        <span class="img-caption">Teaching Today, before (left) and after (right)</span>
       </div>
     </div>
   </div>
@@ -874,5 +1048,43 @@ nav {
 })();
 </script>
 <script data-goatcounter="https://sanjayxportfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(function(){
+  var items=[].slice.call(document.querySelectorAll('.banter .bp-item'));
+  if(!items.length) return;
+  var grid=document.querySelector('.banter-grid'), toggle=document.querySelector('.banter-toggle');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var paused=reduce, visible=false, state=[];
+  function load(img){ if(img&&img.getAttribute('data-src')){ img.src=img.getAttribute('data-src'); img.removeAttribute('data-src'); } }
+  function show(s,n){
+    var imgs=s.imgs; if(n===s.i) return;
+    load(imgs[n]); load(imgs[(n+1)%imgs.length]);
+    var prev=imgs[s.i]; prev.classList.remove('on'); prev.classList.add('out');
+    setTimeout(function(){ prev.classList.remove('out'); },500);
+    imgs[n].classList.add('on'); s.i=n;
+    s.count.textContent=(n+1)+' / '+imgs.length;
+  }
+  function next(s){ show(s,(s.i+1)%s.imgs.length); }
+  function schedule(s,k){
+    clearTimeout(s.t);
+    if(paused||!visible||s.imgs.length<2) return;
+    s.t=setTimeout(function(){ next(s); schedule(s,k); },3800+(k%4)*450);
+  }
+  items.forEach(function(el,k){
+    var s={imgs:[].slice.call(el.querySelectorAll('img')),i:0,t:null,count:el.querySelector('.bp-count')};
+    state.push(s);
+    el.querySelector('.bp').addEventListener('click',function(){ next(s); schedule(s,k); });
+  });
+  function all(){ state.forEach(function(s,k){ schedule(s,k); }); }
+  toggle.textContent=paused?'Play':'Pause'; toggle.setAttribute('aria-pressed',paused?'true':'false');
+  toggle.addEventListener('click',function(){
+    paused=!paused; toggle.textContent=paused?'Play':'Pause'; toggle.setAttribute('aria-pressed',paused?'true':'false'); all();
+  });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){ visible=e[0].isIntersecting; state.forEach(function(s){ if(visible&&s.imgs[1]) load(s.imgs[1]); }); all(); },{threshold:.2}).observe(grid);
+  } else { visible=true; all(); }
+  document.addEventListener('visibilitychange',function(){ if(document.hidden){ state.forEach(function(s){ clearTimeout(s.t); }); } else { all(); } });
+})();
+</script>
 </body>
 </html>
