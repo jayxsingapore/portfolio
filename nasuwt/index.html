@@ -375,13 +375,13 @@ nav {
 .le-head { margin-bottom: 8px; }
 .le-stage { position: relative; height: clamp(300px, 38vw, 440px); }
 .le-stage img { position: absolute; left: 50%; top: 50%; display: block; transform: translate(-50%,-50%); }
-.le-a, .le-b { width: min(47.5%, 525px); height: auto; }
+.le-a, .le-b { width: min(40.4%, 446px); height: auto; }
 .le-a { opacity: 1; transition: opacity 0s linear 0s, transform .8s cubic-bezier(.4,0,.2,1); }
-.le-b { opacity: 0; transition: opacity .8s cubic-bezier(.4,0,.2,1), transform .8s cubic-bezier(.4,0,.2,1); }
+.le-b { opacity: 0; transition: opacity 1.7s cubic-bezier(.45,0,.25,1), transform .8s cubic-bezier(.4,0,.2,1); }
 /* block logo: clear space on every side is at least two T heights of "Teachers" (about 17.6% of its width); it takes 70% of the stage height */
 .le-block { position: absolute; left: 50%; top: 50%; height: 70%; aspect-ratio: 1; transform: translate(-50%,-50%); background: #12154D; clip-path: inset(50%); opacity: 0; transition: clip-path 1s cubic-bezier(.65,0,.25,1) .15s, opacity .01s linear .15s; }
 .le-block img { position: static; width: 100%; height: 100%; transform: none; opacity: 0; transition: opacity .6s ease .8s; }
-.logo-evo[data-state="1"] .le-a { opacity: 0; transition: opacity 0s linear .8s; }
+.logo-evo[data-state="1"] .le-a { opacity: 0; transition: opacity 0s linear 1.7s; }
 .logo-evo[data-state="1"] .le-b { opacity: 1; }
 .logo-evo[data-state="2"] .le-a { opacity: 0; transition: opacity 0s linear 0s; }
 .logo-evo[data-state="2"] .le-b { opacity: 0; transform: translate(-50%,-50%) scale(.95); transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .8s cubic-bezier(.4,0,.2,1); }
@@ -395,12 +395,12 @@ nav {
 .le-steps button:hover { color: var(--text); }
 .le-steps button.on { color: var(--accent); border-top-color: var(--accent); }
 .le-steps button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-@media (max-width:768px) { .logo-evo { padding: 48px 0 8px; } .le-stage { height: 290px; } .le-a, .le-b { width: 66%; } .le-steps { gap: 10px; } .le-steps button { font-size: 9px; letter-spacing: .14em; } }
+@media (max-width:768px) { .at-wrap .at-stage { padding: 9% 7% 12.5%; } .logo-evo { padding: 48px 0 8px; } .le-stage { height: 290px; } .le-a, .le-b { width: 66%; } .le-steps { gap: 10px; } .le-steps button { font-size: 9px; letter-spacing: .14em; } }
 @media (prefers-reduced-motion: reduce) { .le-a, .le-b, .le-block, .le-block img { transition: none !important; } }
 /* Awesome Teacher identifier animation */
 .at-wrap { padding: 72px 0 8px; }
-.at-stage { position: relative; width: 100%; background: #C7D553; border: 1px solid var(--border); overflow: hidden; container-type: inline-size; }
-.at-stage { padding: 6% 14%; }
+.at-stage { position: relative; width: 100%; background: #BFD730; border: 1px solid var(--border); overflow: hidden; container-type: inline-size; }
+.at-stage { padding: 8.7% 16.5% 11.9%; }
 .at-art { position: relative; width: 100%; }
 .at-p { position: absolute; display: block; height: auto; transform-origin: 50% 80%; }
 .at-stage.js .at-p { opacity: 0; }
@@ -1133,8 +1133,8 @@ nav {
   function clear(){ while(timers.length) clearTimeout(timers.pop()); }
   function cycle(){ clear(); set(0);
     timers.push(setTimeout(function(){set(1);},900));
-    timers.push(setTimeout(function(){set(2);},2700));
-    timers.push(setTimeout(function(){ if(inView&&!stopped) cycle(); },6600)); }
+    timers.push(setTimeout(function(){set(2);},4000));
+    timers.push(setTimeout(function(){ if(inView&&!stopped) cycle(); },8400)); }
   for(var i=0;i<btns.length;i++) (function(b){ b.addEventListener('click',function(){ clear(); stopped=true; set(parseInt(b.getAttribute('data-s'),10)); }); })(btns[i]);
   if(reduce||!('IntersectionObserver' in window)){ set(2); return; }
   new IntersectionObserver(function(e){
