@@ -397,6 +397,19 @@ nav {
 .le-steps button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
 @media (max-width:768px) { .at-wrap .at-stage { padding: 9% 7% 12.5%; } .logo-evo { padding: 48px 0 8px; } .le-stage { height: 290px; } .le-a, .le-b { width: 66%; } .le-steps { gap: 10px; } .le-steps button { font-size: 9px; letter-spacing: .14em; } }
 @media (prefers-reduced-motion: reduce) { .le-a, .le-b, .le-block, .le-block img { transition: none !important; } }
+/* Brand architecture: one frame, soft dissolve */
+.arch-frame .arch-layer { position: absolute; inset: 0; }
+.arch-frame .arch-layer img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+.arch-b { background: #fff; transition: opacity 1.5s ease; }
+.arch-a { opacity: 0; transition: opacity 1.2s ease; }
+.arch-tag-a { opacity: 0; transition: opacity 1.2s ease .4s; }
+.arch-tag-b { transition: opacity 1s ease; }
+#archSec[data-state="1"] .arch-a { opacity: 1; transition: opacity 1.9s cubic-bezier(.45,0,.25,1) .55s; }
+#archSec[data-state="1"] .arch-b { opacity: 0; }
+#archSec[data-state="1"] .arch-tag-a { opacity: 1; }
+#archSec[data-state="1"] .arch-tag-b { opacity: 0; }
+.arch-steps { margin-top: 18px; }
+@media (prefers-reduced-motion: reduce) { .arch-a, .arch-tag-a, .arch-tag-b { transition: none !important; } }
 /* Awesome Teacher identifier animation */
 .at-wrap { padding: 72px 0 8px; }
 .at-stage { position: relative; width: 100%; background: #BFD730; border: 1px solid var(--border); overflow: hidden; container-type: inline-size; }
@@ -625,21 +638,16 @@ nav {
       </div>
     </div>
   </div>
-  <div class="grid-section">
+  <div class="grid-section" id="archSec" data-state="0">
     <div class="img-grid row-full reveal">
-      <div class="grid-img paper" tabindex="0" data-gallery="main" data-src="nasuwt-brand-architecture-before.jpg" style="aspect-ratio:1920/974">
-        <span class="tag">Before</span>
-        <img src="nasuwt-brand-architecture-before.jpg" alt="The previous NASUWT logos for nations, regions and islands, each designed differently" loading="lazy">
-        <span class="img-caption">Before: many different logo versions</span>
+      <div class="grid-img arch-frame" id="archFrame" tabindex="0" data-gallery="main" data-src="nasuwt-brand-architecture-before.jpg" style="aspect-ratio:2400/1459">
+        <div class="arch-layer arch-b"><img src="nasuwt-brand-architecture-before.jpg" alt="The previous NASUWT logos for nations, regions and islands, each designed differently" loading="lazy"></div>
+        <div class="arch-layer arch-a"><img src="nasuwt-brand-architecture-after.jpg" alt="The new NASUWT brand architecture, with one master brand, four nations, regions in England and four islands" loading="lazy"></div>
+        <span class="tag arch-tag-b">Before</span>
+        <span class="tag after arch-tag-a">After</span>
       </div>
     </div>
-    <div class="img-grid row-full reveal d1">
-      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-brand-architecture-after.jpg" style="aspect-ratio:2400/1459">
-        <span class="tag after">After</span>
-        <img src="nasuwt-brand-architecture-after.jpg" alt="The new NASUWT brand architecture, with one master brand, four nations, regions in England and four islands" loading="lazy">
-        <span class="img-caption">After: one master brand, one structure</span>
-      </div>
-    </div>
+    <div class="le-steps arch-steps"><button type="button" class="on" data-s="0">01 Before: many logos</button><button type="button" data-s="1">02 After: one system</button></div>
   </div>
 
   <div class="proj-intro tight">
@@ -1155,6 +1163,26 @@ nav {
     if(r>=.4) st.classList.add('go');
     else if(r===0) st.classList.remove('go');
   },{threshold:[0,.4]}).observe(st);
+})();
+</script>
+<script>
+(function(){
+  var sec=document.getElementById('archSec'), fr=document.getElementById('archFrame'); if(!sec) return;
+  var btns=sec.querySelectorAll('.arch-steps button'), timers=[], stopped=false, inView=false;
+  var srcs=['nasuwt-brand-architecture-before.jpg','nasuwt-brand-architecture-after.jpg'];
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){ sec.setAttribute('data-state',n); fr.setAttribute('data-src',srcs[n]); for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on',i===n); }
+  function clear(){ while(timers.length) clearTimeout(timers.pop()); }
+  function cycle(){ clear(); set(0);
+    timers.push(setTimeout(function(){set(1);},3400));
+    timers.push(setTimeout(function(){ if(inView&&!stopped) cycle(); },9400)); }
+  for(var i=0;i<btns.length;i++) (function(b){ b.addEventListener('click',function(){ clear(); stopped=true; set(parseInt(b.getAttribute('data-s'),10)); }); })(btns[i]);
+  if(reduce||!('IntersectionObserver' in window)){ set(1); return; }
+  new IntersectionObserver(function(e){
+    var r=e[0].intersectionRatio;
+    if(r>=.4 && !inView){ inView=true; if(!stopped) cycle(); }
+    else if(r===0){ inView=false; clear(); stopped=false; set(0); }
+  },{threshold:[0,.4]}).observe(fr);
 })();
 </script>
 <script>
