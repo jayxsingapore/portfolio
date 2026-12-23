@@ -370,25 +370,35 @@ nav {
 .bp img.on { opacity:1; transform:none; z-index:2; }
 .bp img.out { opacity:0; transform:translateY(5%); z-index:1; }
 .bp-meta { display:flex; justify-content:space-between; margin-top:12px; font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
-/* Logo evolution: scroll-driven */
-.logo-evo { height: 320vh; position: relative; }
-.le-pin { position: sticky; top: var(--nav-h); height: calc(100vh - var(--nav-h)); height: calc(100svh - var(--nav-h)); display: flex; flex-direction: column; padding: 28px 0 32px; }
-.le-head { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 20px; }
-.le-stage { flex: 1; position: relative; background: #F1EFEA; overflow: hidden; border: 1px solid var(--border); }
-.le-stage img { position: absolute; left: 50%; top: 50%; display: block; will-change: opacity, transform; }
-.le-a, .le-b { width: min(72%, 820px); height: auto; transform: translate(-50%,-50%); }
-.le-b { opacity: 0; }
-.le-block { position: absolute; left: 50%; top: 50%; width: min(58vh, 62%, 460px); aspect-ratio: 1; transform: translate(-50%,-50%); clip-path: inset(50%); opacity: 0; background: #12154D; }
-.le-block img { position: static; width: 100%; height: 100%; transform: none; }
-.le-steps { display: flex; gap: 28px; margin-top: 18px; font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); }
-.le-steps span { padding-top: 12px; border-top: 1px solid var(--border); flex: 1; transition: color .4s, border-color .4s; }
-.le-steps span.on { color: var(--accent); border-top-color: var(--accent); }
-.le-prog { font-family: var(--mono); font-size: 10px; letter-spacing: .2em; color: var(--muted); }
-@media (max-width:768px) { .at-stage { padding: 7% 5%; } .le-pin { justify-content: center; } .le-stage { flex: none; height: min(58svh, 500px); } .le-a, .le-b { width: 82%; } .le-block { width: min(62vw, 300px); } .le-steps { gap: 12px; font-size: 9px; letter-spacing: .14em; } }
-@media (prefers-reduced-motion: reduce) { .logo-evo { height: auto; } .le-block img { opacity: 1 !important; } .le-pin { position: static; height: 70vh; } .le-a, .le-b { display: none; } .le-block { clip-path: none; opacity: 1; } }
+/* Logo evolution: plays on view, steps are clickable */
+.logo-evo { padding: 72px 0 24px; }
+.le-head { margin-bottom: 8px; }
+.le-stage { position: relative; height: clamp(260px, 36vw, 400px); }
+.le-stage::before { content:''; position:absolute; inset:0; background: radial-gradient(ellipse 46% 60% at 50% 50%, rgba(255,255,255,.075), transparent 72%); pointer-events:none; }
+.le-stage img { position: absolute; left: 50%; top: 50%; display: block; transform: translate(-50%,-50%); }
+.le-a, .le-b { width: min(58%, 640px); height: auto; }
+.le-a { opacity: 1; transition: opacity 0s linear 0s, transform 1.2s cubic-bezier(.4,0,.2,1); }
+.le-b { opacity: 0; transition: opacity 1.3s cubic-bezier(.4,0,.2,1), transform 1.2s cubic-bezier(.4,0,.2,1); }
+.le-block { position: absolute; left: 50%; top: 50%; height: 84%; aspect-ratio: 1; transform: translate(-50%,-50%); background: #12154D; clip-path: inset(50%); opacity: 0; transition: clip-path 1.5s cubic-bezier(.65,0,.25,1) .3s, opacity .01s linear .3s; }
+.le-block img { position: static; width: 100%; height: 100%; transform: none; opacity: 0; transition: opacity .9s ease 1.25s; }
+.logo-evo[data-state="1"] .le-a { opacity: 0; transition: opacity 0s linear 1.3s; }
+.logo-evo[data-state="1"] .le-b { opacity: 1; }
+.logo-evo[data-state="2"] .le-a { opacity: 0; transition: opacity 0s linear 0s; }
+.logo-evo[data-state="2"] .le-b { opacity: 0; transform: translate(-50%,-50%) scale(.94); transition: opacity 1s cubic-bezier(.4,0,.2,1), transform 1.2s cubic-bezier(.4,0,.2,1); }
+.logo-evo[data-state="2"] .le-block { opacity: 1; clip-path: inset(0%); }
+.logo-evo[data-state="2"] .le-block img { opacity: 1; }
+.logo-evo[data-state="0"] .le-block img, .logo-evo[data-state="1"] .le-block img { transition: opacity .3s ease; }
+.logo-evo[data-state="0"] .le-block, .logo-evo[data-state="1"] .le-block { transition: clip-path .8s cubic-bezier(.65,0,.25,1), opacity .01s linear .8s; }
+.le-steps { display: flex; gap: 20px; margin-top: 8px; }
+.le-steps button { flex: 1; text-align: left; background: none; border: 0; border-top: 1px solid var(--border); padding: 14px 0 6px; font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: color .4s, border-color .4s; }
+.le-steps button:hover { color: var(--text); }
+.le-steps button.on { color: var(--accent); border-top-color: var(--accent); }
+.le-steps button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
+@media (max-width:768px) { .logo-evo { padding: 48px 0 8px; } .le-stage { height: 240px; } .le-a, .le-b { width: 80%; } .le-steps { gap: 10px; } .le-steps button { font-size: 9px; letter-spacing: .14em; } }
+@media (prefers-reduced-motion: reduce) { .le-a, .le-b, .le-block, .le-block img { transition: none !important; } }
 /* Awesome Teacher identifier animation */
 .at-wrap { padding: 72px 0 8px; }
-.at-stage { position: relative; width: 100%; background: #F1EFEA; border: 1px solid var(--border); overflow: hidden; container-type: inline-size; }
+.at-stage { position: relative; width: 100%; background: #C7D553; border: 1px solid var(--border); overflow: hidden; container-type: inline-size; }
 .at-stage { padding: 6% 14%; }
 .at-art { position: relative; width: 100%; }
 .at-p { position: absolute; display: block; height: auto; transform-origin: 50% 80%; }
@@ -591,16 +601,14 @@ nav {
       </div>
     </div>
   </div>
-  <section class="logo-evo" id="logoEvo" aria-label="Evolution of the NASUWT logo: original, refresh and block logo">
-    <div class="le-pin">
-      <div class="le-head"><div class="label">The evolution of the signature</div></div>
-      <div class="le-stage">
-        <img class="le-a" src="nasuwt-logo-original.png" alt="Original NASUWT The Teachers' Union logo in blue and grey">
-        <img class="le-b" src="nasuwt-logo-refresh.png" alt="Refreshed NASUWT The Teachers' Union logo in navy and lime">
-        <div class="le-block"><img src="nasuwt-logo-block.png" alt="NASUWT The Teachers' Union block logo"></div>
-      </div>
-      <div class="le-steps"><span class="on">01 Original</span><span>02 Refresh</span><span>03 Block logo</span></div>
+  <section class="logo-evo" id="logoEvo" data-state="0" aria-label="Evolution of the NASUWT logo: original, refresh and block logo">
+    <div class="le-head"><div class="label">The evolution of the signature</div></div>
+    <div class="le-stage">
+      <img class="le-a" src="nasuwt-logo-original.png" alt="Original NASUWT The Teachers' Union logo in blue and grey">
+      <img class="le-b" src="nasuwt-logo-refresh.png" alt="Refreshed NASUWT The Teachers' Union logo in navy and lime">
+      <div class="le-block"><img src="nasuwt-logo-block.png" alt="NASUWT The Teachers' Union block logo"></div>
     </div>
+    <div class="le-steps"><button type="button" class="on" data-s="0">01 Original</button><button type="button" data-s="1">02 Refresh</button><button type="button" data-s="2">03 Block logo</button></div>
   </section>
 
   <div class="proj-intro tight">
@@ -1118,27 +1126,19 @@ nav {
 <script>
 (function(){
   var sec=document.getElementById('logoEvo'); if(!sec) return;
-  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var A=sec.querySelector('.le-a'),B=sec.querySelector('.le-b'),K=sec.querySelector('.le-block'),KI=K.querySelector('img'),steps=sec.querySelectorAll('.le-steps span'),last=-1,tick=false;
-  function cl(x){return x<0?0:x>1?1:x}
-  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-  function upd(){
-    tick=false;
-    var r=sec.getBoundingClientRect(), span=r.height-(window.innerHeight-72);
-    var p=cl(-r.top/span+0.0);
-    var t1=ease(cl((p-.12)/.26));
-    var t2=ease(cl((p-.58)/.28));
-    B.style.opacity=t1;
-    var wm=1-cl(t2*2.2);
-    A.style.opacity=t1>=1?0:1; 
-    B.style.opacity=t1*wm;
-    var sc=1-.05*t2; A.style.transform=B.style.transform='translate(-50%,-50%) scale('+sc+')';
-    var k=ease(cl((p-.64)/.28)); K.style.opacity=k>0?1:0; K.style.clipPath='inset('+((1-k)*50)+'%)'; KI.style.opacity=cl((k-.72)/.28);
-    var i=p<.36?0:(p<.6?1:2);
-    if(i!==last){for(var n=0;n<steps.length;n++) steps[n].classList.toggle('on',n===i); last=i;}
-  }
-  function req(){ if(!tick){tick=true;requestAnimationFrame(upd);} }
-  window.addEventListener('scroll',req,{passive:true}); window.addEventListener('resize',req); upd();
+  var btns=sec.querySelectorAll('.le-steps button'), timers=[], played=false;
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){ sec.setAttribute('data-state',n); for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on',i===n); }
+  function clear(){ while(timers.length) clearTimeout(timers.pop()); }
+  function play(){ clear(); set(0); timers.push(setTimeout(function(){set(1);},1400)); timers.push(setTimeout(function(){set(2);},4600)); }
+  for(var i=0;i<btns.length;i++) (function(b){ b.addEventListener('click',function(){ clear(); played=true; set(parseInt(b.getAttribute('data-s'),10)); }); })(btns[i]);
+  if(reduce){ set(2); return; }
+  if(!('IntersectionObserver' in window)){ set(2); return; }
+  new IntersectionObserver(function(e){
+    var r=e[0].intersectionRatio;
+    if(r>=.55 && !played){ played=true; play(); }
+    else if(r===0){ clear(); played=false; set(0); }
+  },{threshold:[0,.55]}).observe(sec);
 })();
 </script>
 <script>
