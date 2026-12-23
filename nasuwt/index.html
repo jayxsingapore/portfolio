@@ -370,30 +370,32 @@ nav {
 .bp img.on { opacity:1; transform:none; z-index:2; }
 .bp img.out { opacity:0; transform:translateY(5%); z-index:1; }
 .bp-meta { display:flex; justify-content:space-between; margin-top:12px; font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
-/* Logo evolution: plays on view, steps are clickable */
+/* Logo evolution: plays on view, loops, steps are clickable */
 .logo-evo { padding: 72px 0 24px; }
 .le-head { margin-bottom: 8px; }
-.le-stage { position: relative; height: clamp(260px, 36vw, 400px); }
+.le-stage { position: relative; height: clamp(300px, 38vw, 440px); }
 .le-stage img { position: absolute; left: 50%; top: 50%; display: block; transform: translate(-50%,-50%); }
-.le-a, .le-b { width: min(58%, 640px); height: auto; }
-.le-a { opacity: 1; transition: opacity 0s linear 0s, transform 1.2s cubic-bezier(.4,0,.2,1); }
-.le-b { opacity: 0; transition: opacity 1.3s cubic-bezier(.4,0,.2,1), transform 1.2s cubic-bezier(.4,0,.2,1); }
-.le-block { position: absolute; left: 50%; top: 50%; height: 84%; aspect-ratio: 1; transform: translate(-50%,-50%); background: #12154D; clip-path: inset(50%); opacity: 0; transition: clip-path 1.5s cubic-bezier(.65,0,.25,1) .3s, opacity .01s linear .3s; }
-.le-block img { position: static; width: 100%; height: 100%; transform: none; opacity: 0; transition: opacity .9s ease 1.25s; }
-.logo-evo[data-state="1"] .le-a { opacity: 0; transition: opacity 0s linear 1.3s; }
+.le-a, .le-b { width: min(47.5%, 525px); height: auto; }
+.le-a { opacity: 1; transition: opacity 0s linear 0s, transform .8s cubic-bezier(.4,0,.2,1); }
+.le-b { opacity: 0; transition: opacity .8s cubic-bezier(.4,0,.2,1), transform .8s cubic-bezier(.4,0,.2,1); }
+/* block logo: clear space on every side is at least two T heights of "Teachers" (about 17.6% of its width); it takes 70% of the stage height */
+.le-block { position: absolute; left: 50%; top: 50%; height: 70%; aspect-ratio: 1; transform: translate(-50%,-50%); background: #12154D; clip-path: inset(50%); opacity: 0; transition: clip-path 1s cubic-bezier(.65,0,.25,1) .15s, opacity .01s linear .15s; }
+.le-block img { position: static; width: 100%; height: 100%; transform: none; opacity: 0; transition: opacity .6s ease .8s; }
+.logo-evo[data-state="1"] .le-a { opacity: 0; transition: opacity 0s linear .8s; }
 .logo-evo[data-state="1"] .le-b { opacity: 1; }
 .logo-evo[data-state="2"] .le-a { opacity: 0; transition: opacity 0s linear 0s; }
-.logo-evo[data-state="2"] .le-b { opacity: 0; transform: translate(-50%,-50%) scale(.94); transition: opacity 1s cubic-bezier(.4,0,.2,1), transform 1.2s cubic-bezier(.4,0,.2,1); }
+.logo-evo[data-state="2"] .le-b { opacity: 0; transform: translate(-50%,-50%) scale(.95); transition: opacity .7s cubic-bezier(.4,0,.2,1), transform .8s cubic-bezier(.4,0,.2,1); }
 .logo-evo[data-state="2"] .le-block { opacity: 1; clip-path: inset(0%); }
 .logo-evo[data-state="2"] .le-block img { opacity: 1; }
-.logo-evo[data-state="0"] .le-block img, .logo-evo[data-state="1"] .le-block img { transition: opacity .3s ease; }
-.logo-evo[data-state="0"] .le-block, .logo-evo[data-state="1"] .le-block { transition: clip-path .8s cubic-bezier(.65,0,.25,1), opacity .01s linear .8s; }
+.logo-evo[data-state="0"] .le-block img, .logo-evo[data-state="1"] .le-block img { transition: opacity .25s ease; }
+.logo-evo[data-state="0"] .le-block, .logo-evo[data-state="1"] .le-block { transition: clip-path .6s cubic-bezier(.65,0,.25,1), opacity .01s linear .6s; }
+.logo-evo[data-state="0"][data-from="2"] .le-a { transition: opacity .6s ease .35s; }
 .le-steps { display: flex; gap: 20px; margin-top: 8px; }
 .le-steps button { flex: 1; text-align: left; background: none; border: 0; border-top: 1px solid var(--border); padding: 14px 0 6px; font-family: var(--mono); font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: var(--muted); cursor: pointer; transition: color .4s, border-color .4s; }
 .le-steps button:hover { color: var(--text); }
 .le-steps button.on { color: var(--accent); border-top-color: var(--accent); }
 .le-steps button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-@media (max-width:768px) { .logo-evo { padding: 48px 0 8px; } .le-stage { height: 240px; } .le-a, .le-b { width: 80%; } .le-steps { gap: 10px; } .le-steps button { font-size: 9px; letter-spacing: .14em; } }
+@media (max-width:768px) { .logo-evo { padding: 48px 0 8px; } .le-stage { height: 290px; } .le-a, .le-b { width: 66%; } .le-steps { gap: 10px; } .le-steps button { font-size: 9px; letter-spacing: .14em; } }
 @media (prefers-reduced-motion: reduce) { .le-a, .le-b, .le-block, .le-block img { transition: none !important; } }
 /* Awesome Teacher identifier animation */
 .at-wrap { padding: 72px 0 8px; }
@@ -1125,19 +1127,21 @@ nav {
 <script>
 (function(){
   var sec=document.getElementById('logoEvo'); if(!sec) return;
-  var btns=sec.querySelectorAll('.le-steps button'), timers=[], played=false;
+  var btns=sec.querySelectorAll('.le-steps button'), timers=[], cur=0, stopped=false, inView=false;
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function set(n){ sec.setAttribute('data-state',n); for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on',i===n); }
+  function set(n){ sec.setAttribute('data-from',cur); cur=n; sec.setAttribute('data-state',n); for(var i=0;i<btns.length;i++) btns[i].classList.toggle('on',i===n); }
   function clear(){ while(timers.length) clearTimeout(timers.pop()); }
-  function play(){ clear(); set(0); timers.push(setTimeout(function(){set(1);},1400)); timers.push(setTimeout(function(){set(2);},4600)); }
-  for(var i=0;i<btns.length;i++) (function(b){ b.addEventListener('click',function(){ clear(); played=true; set(parseInt(b.getAttribute('data-s'),10)); }); })(btns[i]);
-  if(reduce){ set(2); return; }
-  if(!('IntersectionObserver' in window)){ set(2); return; }
+  function cycle(){ clear(); set(0);
+    timers.push(setTimeout(function(){set(1);},900));
+    timers.push(setTimeout(function(){set(2);},2700));
+    timers.push(setTimeout(function(){ if(inView&&!stopped) cycle(); },6600)); }
+  for(var i=0;i<btns.length;i++) (function(b){ b.addEventListener('click',function(){ clear(); stopped=true; set(parseInt(b.getAttribute('data-s'),10)); }); })(btns[i]);
+  if(reduce||!('IntersectionObserver' in window)){ set(2); return; }
   new IntersectionObserver(function(e){
     var r=e[0].intersectionRatio;
-    if(r>=.55 && !played){ played=true; play(); }
-    else if(r===0){ clear(); played=false; set(0); }
-  },{threshold:[0,.55]}).observe(sec);
+    if(r>=.4 && !inView){ inView=true; if(!stopped) cycle(); }
+    else if(r===0){ inView=false; clear(); stopped=false; set(0); }
+  },{threshold:[0,.4]}).observe(sec);
 })();
 </script>
 <script>
