@@ -350,6 +350,21 @@ nav {
 }
 
 
+
+/* NASUWT: Annual Conference logo run (one logo at a time) */
+.ac-evo { padding: 0 0 100px; border-bottom: 1px solid var(--border); }
+.ac-panel { position: relative; background: #0B0E30; }
+.ac-stage { position: relative; aspect-ratio: 16/7; }
+.ac-stage img { position: absolute; left: 50%; top: 50%; width: 66%; height: auto; display: block; opacity: 0; transform: translate(-50%,-50%) scale(.97); transition: opacity .9s cubic-bezier(.4,0,.2,1), transform 1.1s cubic-bezier(.4,0,.2,1); }
+.ac-stage img.on { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+.ac-steps { margin-top: 0; }
+@media (max-width:768px) { .ac-stage { aspect-ratio: 4/3; } .ac-stage img { width: 92%; } .ac-steps { gap: 8px; } .ac-steps button { font-size: 8.5px; letter-spacing: .1em; } }
+@media (prefers-reduced-motion: reduce) { .ac-stage img { transition: none; } }
+.ref-row.wide { grid-template-columns: minmax(0, 720px) 1fr; }
+.ref-row.wide .grid-img.keyline img { padding: 5%; }
+.ref-row.sep { padding-bottom: 100px; border-bottom: 1px solid var(--border); }
+@media (max-width:1024px) { .ref-row.wide { grid-template-columns: 1fr; } .ref-row.sep { padding-bottom: 72px; } }
+
 /* NASUWT: old members' card as a small before reference */
 .ref-row {
   display: grid; grid-template-columns: minmax(0, 560px) 1fr;
@@ -417,7 +432,7 @@ nav {
 .arch-steps { margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .arch-a, .arch-tag-a, .arch-tag-b { transition: none !important; } }
 /* Awesome Teacher identifier animation */
-.at-wrap { padding: 72px 0 8px; }
+.at-wrap { padding: 40px 0 64px; }
 .at-stage { position: relative; width: 100%; background: #BFD730; border: 1px solid var(--border); overflow: hidden; container-type: inline-size; }
 .at-stage { padding: 8.7% 16.5% 11.9%; }
 .at-art { position: relative; width: 100%; }
@@ -772,6 +787,17 @@ nav {
     </div>
   </div>
 
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">A distinct voice</div>
+      <h2 class="intro-heading">Awesome<br><em>Teacher.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>A playful, hand-crafted identity for those at the start of their teaching careers. The <strong>Student Teacher Handbook</strong> and <strong>Starting Out Guide for New Teachers</strong> were brought together under a distinctive visual language, with a personality and character of their own.</p>
+      </div>
+    </div>
+  </div>
   <div class="at-wrap reveal">
     <div class="at-stage" id="atStage" role="img" aria-label="Awesome Teacher identifier, built from colourful hand-cut letters">
       <div class="at-art" style="aspect-ratio:1737/1085">
@@ -791,18 +817,6 @@ nav {
       <img class="at-p" style="left:83.132%;top:56.774%;width:15.774%;z-index:86;--d:1.17s;--r:12deg;--w:-0.45deg" src="at-r.png" alt="">
       <img class="at-p at-rays" style="left:51.929%;top:1.843%;width:17.501%;z-index:98;--d:0.91s" src="at-lashes.png" alt="">
     </div>
-    </div>
-  </div>
-
-  <div class="proj-intro tight">
-    <div class="reveal">
-      <div class="label" style="margin-bottom:28px">A distinct voice</div>
-      <h2 class="intro-heading">Awesome<br><em>Teacher.</em></h2>
-    </div>
-    <div class="reveal d1">
-      <div class="intro-text">
-        <p>A playful, hand-crafted identity for those at the start of their teaching careers. The <strong>Student Teacher Handbook</strong> and <strong>Starting Out Guide for New Teachers</strong> were brought together under a distinctive visual language, with a personality and character of their own.</p>
-      </div>
     </div>
   </div>
   <div class="ref-row reveal">
@@ -1024,13 +1038,14 @@ nav {
       </div>
     </div>
   </div>
-  <div class="grid-section">
-    <div class="img-grid row-full reveal">
-      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-logos-old-v2.png" style="aspect-ratio:2000/806;background:transparent;border:1px solid rgba(200,212,0,.35)">
-        <span class="tag">Before</span>
-        <img src="nasuwt-ac-logos-old-v2.png" alt="Previous Annual Conference logos for 2022 and 2023, a blue slab with yellow arrows and an outlined wave with teal arrows" loading="lazy">
-        <span class="img-caption">Annual Conference 2022 and 2023, before</span>
-      </div>
+  <div class="ref-row wide sep reveal">
+    <div class="grid-img keyline" tabindex="0" data-gallery="main" data-src="nasuwt-ac-logos-old-v3.png" style="aspect-ratio:2364/760">
+      <img src="nasuwt-ac-logos-old-v3.png" alt="Previous Annual Conference logos for 2022 and 2023, a blue slab with yellow arrows and an outlined wave with teal arrows" loading="lazy">
+      <span class="img-caption">Before: the 2022 and 2023 logos</span>
+    </div>
+    <div class="ref-note">
+      <div class="label">Before</div>
+      <p>The arrows were the only element shared between the two logos. Typography, fonts and colours changed completely from one year to the next.</p>
     </div>
   </div>
   <div class="proj-intro tight">
@@ -1057,15 +1072,18 @@ nav {
       </div>
     </div>
   </div>
-  <div class="grid-section">
-    <div class="img-grid row-full reveal">
-      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-logos-new-v2.jpg" style="aspect-ratio:2800/542;background:#0B0E30">
-        <span class="tag after">After</span>
-        <img src="nasuwt-ac-logos-new-v2.jpg" alt="New Annual Conference logos for 2024, 2025 Liverpool, 2026 Birmingham and 2027 Birmingham, built around concentric lime circles" loading="lazy">
-        <span class="img-caption">Annual Conference 2024 to 2027, after</span>
+  <section class="ac-evo" id="acEvo" aria-label="Annual Conference logos from 2024 to 2027">
+    <div class="ac-panel reveal">
+      <span class="tag after">After</span>
+      <div class="ac-stage">
+        <img src="nasuwt-ac-logo-24.png" alt="New logo for the 2024 Annual Conference" class="on">
+        <img src="nasuwt-ac-logo-25.png" alt="New logo for the 2025 Annual Conference, Liverpool" loading="lazy">
+        <img src="nasuwt-ac-logo-26.png" alt="New logo for the 2026 Annual Conference, Birmingham" loading="lazy">
+        <img src="nasuwt-ac-logo-27.png" alt="New logo for the 2027 Annual Conference, Birmingham" loading="lazy">
       </div>
     </div>
-  </div>
+    <div class="le-steps ac-steps reveal d1"><button type="button" class="on" data-s="0">2024</button><button type="button" data-s="1">2025 Liverpool</button><button type="button" data-s="2">2026 Birmingham</button><button type="button" data-s="3">2027 Birmingham</button></div>
+  </section>
   <div class="proj-intro tight">
     <div class="reveal">
       <div class="label" style="margin-bottom:28px">04 &middot; Evolving the identity</div>
@@ -1092,8 +1110,8 @@ nav {
   </div>
   <div class="grid-section">
     <div class="img-grid row-full reveal">
-      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-collage.jpg" style="aspect-ratio:2478/1597;background:#0D0D0D">
-        <img src="nasuwt-ac-collage.jpg" alt="Annual Conference 2025 in Liverpool: the stage, hall, atrium banners, branded cap and jacket and speaker at the rostrum" loading="lazy">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-collage-v2.jpg" style="aspect-ratio:2400/1547;background:#0D0D0D">
+        <img src="nasuwt-ac-collage-v2.jpg" alt="Annual Conference 2025 in Liverpool: the stage, hall, atrium banners, branded cap and jacket and speaker at the rostrum" loading="lazy">
         <span class="img-caption">Annual Conference 2025, Liverpool</span>
       </div>
     </div>
@@ -1409,6 +1427,22 @@ nav {
     new IntersectionObserver(function(e){ visible=e[0].isIntersecting; state.forEach(function(s){ if(visible&&s.imgs[1]) load(s.imgs[1]); }); all(); },{threshold:.2}).observe(grid);
   } else { visible=true; all(); }
   document.addEventListener('visibilitychange',function(){ if(document.hidden){ state.forEach(function(s){ clearTimeout(s.t); }); } else { all(); } });
+})();
+</script>
+<script>
+(function(){
+  var sec=document.getElementById('acEvo'); if(!sec) return;
+  var imgs=sec.querySelectorAll('.ac-stage img'), btns=sec.querySelectorAll('.ac-steps button');
+  var cur=0, timer=null, stopped=false, inView=false;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function set(n){ cur=n; imgs.forEach(function(im,i){ im.classList.toggle('on',i===n); if(i===n&&im.loading==='lazy') im.loading='eager'; }); btns.forEach(function(b,i){ b.classList.toggle('on',i===n); }); }
+  function stop(){ if(timer){clearInterval(timer); timer=null;} }
+  function start(){ if(timer||stopped||reduce||!inView) return; timer=setInterval(function(){ set((cur+1)%imgs.length); },3200); }
+  btns.forEach(function(b,i){ b.addEventListener('click',function(){ stopped=true; stop(); set(i); }); });
+  imgs.forEach(function(im){ im.loading='eager'; });
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(es){ inView=es[0].isIntersecting; if(inView) start(); else stop(); },{threshold:.35}).observe(sec);
+  } else { inView=true; start(); }
 })();
 </script>
 </body>
