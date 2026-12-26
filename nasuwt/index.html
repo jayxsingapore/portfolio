@@ -232,6 +232,12 @@ nav {
 
 .row-2 { grid-template-columns: 1fr 1fr; }
 .row-full { grid-template-columns: 1fr; }
+.grid-img.badge-row { display:flex; align-items:center; justify-content:center; gap:2.2%; padding:48px 3% 64px; background:#0D0D0D; }
+.grid-img.badge-row { background:#0D0D0D; }
+.grid-img.badge-row img { display:block; width:auto; height:auto; max-width:none; min-width:0; flex:1 1 0; object-fit:contain; }
+@media (max-width:768px) { .grid-img.badge-row { flex-wrap:wrap; gap:22px 5%; padding:36px 6% 56px; } .grid-img.badge-row img { width:27%; flex:0 0 27%; height:auto; } }
+.row-4 { grid-template-columns: repeat(4,1fr); background: var(--bg, #0D0D0D); }
+@media (max-width:768px) { .row-4 { grid-template-columns: 1fr 1fr; } }
 /* column ratio matches the two image aspect ratios so both sit at the same height */
 .row-nine { grid-template-columns: 1.37fr 1fr; }
 /* single bottle (1380x1536) beside AR phone (974x1246) at equal height */
@@ -594,13 +600,43 @@ nav {
   <div class="meta-cell"><p class="meta-label">Client</p><p class="meta-value">NASUWT, The Teachers&rsquo; Union</p></div>
   <div class="meta-cell"><p class="meta-label">Agency</p><p class="meta-value">In-house</p></div>
   <div class="meta-cell"><p class="meta-label">Market</p><p class="meta-value">United Kingdom</p></div>
-  <div class="meta-cell"><p class="meta-label">Role</p><p class="meta-value">Creative Director + Head of Design</p></div>
+  <div class="meta-cell"><p class="meta-label">Role</p><p class="meta-value">Head of Design &amp; Multimedia (Creative Director)</p></div>
   <div class="meta-cell"><p class="meta-label">Scope</p><p class="meta-value">Brand Identity, Visual Systems, Integrated Digital Communications</p></div>
   <div class="meta-cell"><p class="meta-label">Type</p><p class="meta-value">In-house, 2023 to 2026</p></div>
 </div>
 
 <!-- BODY -->
 <div class="proj-body">
+
+  <div class="proj-intro" id="beyondBrand">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Beyond the brand</div>
+      <h2 class="intro-heading">Transforming an<br>organisation through<br><em>creative leadership.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p><strong>When I joined NASUWT as Head of Design &amp; Multimedia, my remit went far beyond leading the creative department.</strong> It was about helping move the entire organisation forward, challenging established thinking and bringing a more contemporary, progressive approach to how the Union presented itself, communicated and connected with its members.</p>
+        <p>I took a strategic and hands-on approach to creative leadership, driving the evolution of the Union&rsquo;s brand, communications and wider visual identity. From major campaigns and digital experiences to publications, events and everyday member touchpoints, I worked across the organisation to raise creative standards, introduce new thinking and deliver more cohesive, engaging experiences.</p>
+        <p>Working closely with senior stakeholders and teams across the Union, I led projects from initial thinking and strategic development through to creative execution and implementation. I also championed design thinking, developed the team&rsquo;s capabilities and introduced more effective processes to improve collaboration, consistency and delivery.</p>
+        <p>Alongside this, I managed the creative function, its resources and a budget of around &pound;900K, balancing strategic priorities with the operational demands of a substantial programme of work.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Building the Creative Hub</div>
+      <h2 class="intro-heading">A new way of thinking.<br><em>A more connected creative function.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>A key part of my vision was to move beyond the traditional design department and establish a centralised <strong>Creative Hub,</strong> bringing creative, design and digital capabilities together under one integrated function.</p>
+        <p>The ambition was to create a more collaborative, efficient and strategically driven service for the entire Union, improving creative consistency, raising standards and ensuring communications were more cohesive and recognisably on-brand.</p>
+        <p>I proposed a new operating model centred around an integrated creative team, supported by a Client Services function, creating a clearer connection between internal stakeholders and creative delivery.</p>
+        <p>The longer-term vision was to expand the team, strengthen its digital capabilities and build a more progressive, agile creative function, better equipped to support the Union&rsquo;s evolving needs and ambitions.</p>
+      </div>
+    </div>
+  </div>
 
   <div class="proj-intro">
     <div class="reveal">
@@ -962,6 +998,158 @@ nav {
         <span class="tag" style="left:auto;right:18px">Before</span>
         <img src="nasuwt-format-mock.jpg" alt="Format magazine, the new cover on the left and the previous newsletter on the right" loading="lazy">
         <span class="img-caption">Format, after (left) and before (right)</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="proj-intro">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">Annual Conference</div>
+      <h2 class="intro-heading">A distinctive identity for the<br><em>Union&rsquo;s flagship event.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>A recognisable, flexible identity for the Union&rsquo;s Annual Conference, rolled out from the main stage to the smallest branded details.</p>
+      </div>
+    </div>
+  </div>
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">01 &middot; Before</div>
+      <h2 class="intro-heading">An identity without<br><em>consistency.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>Previous Annual Conference identities lacked a consistent visual language. Beyond the recurring use of arrows, the typography, colour palettes and graphic treatments varied considerably from year to year. There was little visual continuity or a distinctive identity that members could immediately associate with the event.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-full reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-logos-old-v2.png" style="aspect-ratio:2000/806;background:transparent;border:1px solid rgba(200,212,0,.35)">
+        <span class="tag">Before</span>
+        <img src="nasuwt-ac-logos-old-v2.png" alt="Previous Annual Conference logos for 2022 and 2023, a blue slab with yellow arrows and an outlined wave with teal arrows" loading="lazy">
+        <span class="img-caption">Annual Conference 2022 and 2023, before</span>
+      </div>
+    </div>
+  </div>
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">02 &middot; The challenge</div>
+      <h2 class="intro-heading">Creating a recognisable<br><em>annual event identity.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>How could we create a distinctive and immediately recognisable identity for the Union&rsquo;s prestigious Annual Conference, attended by members, the Union President, General Secretary, key stakeholders and guest speakers?</p>
+        <p>The challenge was to establish a strong visual identity that could evolve each year while building familiarity and recognition over time.</p>
+      </div>
+    </div>
+  </div>
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">03 &middot; The solution</div>
+      <h2 class="intro-heading">A flexible identity with a<br><em>distinctive visual signature.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>I developed a contemporary event identity built around a strong, recognisable <strong>circular graphic device.</strong> Created for the 2024 conference and inspired by the architecture of the venue in Harrogate, the concept takes its cues from the distinctive circular reception desk and the radial layout of the conference auditorium.</p>
+        <p>The concentric lines form a subtle &lsquo;C&rsquo; for Conference, representing the auditorium seating radiating from the central stage. The lines also symbolise communication and the collective voices of members coming together. The &lsquo;Annual Conference&rsquo; typography sits at the heart of the design, reinforcing the event as the focal point.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-full reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-logos-new-v2.jpg" style="aspect-ratio:2800/542;background:#0B0E30">
+        <span class="tag after">After</span>
+        <img src="nasuwt-ac-logos-new-v2.jpg" alt="New Annual Conference logos for 2024, 2025 Liverpool, 2026 Birmingham and 2027 Birmingham, built around concentric lime circles" loading="lazy">
+        <span class="img-caption">Annual Conference 2024 to 2027, after</span>
+      </div>
+    </div>
+  </div>
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">04 &middot; Evolving the identity</div>
+      <h2 class="intro-heading">Building a stronger<br><em>connection with place.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>For the 2025 Annual Conference in Liverpool, I introduced the host city name as an integral part of the identity. This strengthened the relationship between the event and its location, giving each year&rsquo;s conference a distinct sense of place while retaining the recognisable core design.</p>
+        <p>The approach continued with Birmingham in 2026 and 2027, and establishes a flexible direction for future conferences.</p>
+      </div>
+    </div>
+  </div>
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">05 &middot; Implementation</div>
+      <h2 class="intro-heading">One identity.<br><em>Multiple touchpoints.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>The new Annual Conference identity was rolled out extensively across the event environment and communications. Applications ranged from large-format <strong>six-metre banners</strong> and venue graphics to conference staging, digital displays, apparel and merchandise, including embroidered branding on caps and ID badges.</p>
+        <p>The consistent visual language brought cohesion to the entire conference experience, from the venue itself to the smallest branded details.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-full reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-collage.jpg" style="aspect-ratio:2478/1597;background:#0D0D0D">
+        <img src="nasuwt-ac-collage.jpg" alt="Annual Conference 2025 in Liverpool: the stage, hall, atrium banners, branded cap and jacket and speaker at the rostrum" loading="lazy">
+        <span class="img-caption">Annual Conference 2025, Liverpool</span>
+      </div>
+    </div>
+  </div>
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">06 &middot; Publications &amp; communications</div>
+      <h2 class="intro-heading">Extending the identity<br><em>beyond the event.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>The identity was carried through an extensive range of supporting communications, publications and stationery. Each application was developed from scratch, using the new visual language to create a consistent family of materials while allowing individual publications to retain their own character and purpose.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-4 reveal">
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-cover-guide.jpg" style="aspect-ratio:1822/2576">
+        <img src="nasuwt-ac-cover-guide.jpg" alt="Annual Conference A4 cover: Conference &amp; Exhibition Guide" loading="lazy">
+        <span class="img-caption">Conference &amp; Exhibition Guide</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-cover-faq.jpg" style="aspect-ratio:1822/2576">
+        <img src="nasuwt-ac-cover-faq.jpg" alt="Annual Conference A4 cover: Standing Orders" loading="lazy">
+        <span class="img-caption">Standing Orders</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-cover-rules.jpg" style="aspect-ratio:1822/2576">
+        <img src="nasuwt-ac-cover-rules.jpg" alt="Annual Conference A4 cover: Rules of the Union" loading="lazy">
+        <span class="img-caption">Rules of the Union</span>
+      </div>
+      <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-ac-cover-orders.jpg" style="aspect-ratio:1822/2576">
+        <img src="nasuwt-ac-cover-orders.jpg" alt="Annual Conference A4 cover: Frequently Asked Questions" loading="lazy">
+        <span class="img-caption">Frequently Asked Questions</span>
+      </div>
+</div>
+  </div>
+  <div class="proj-intro tight">
+    <div class="reveal">
+      <div class="label" style="margin-bottom:28px">07 &middot; Membership recognition</div>
+      <h2 class="intro-heading">A consistent approach to<br><em>celebrating service.</em></h2>
+    </div>
+    <div class="reveal d1">
+      <div class="intro-text">
+        <p>I also redesigned the Union&rsquo;s metal membership badges, incorporating the new brand logo, colour palette and typography. The badge family included the standard membership badge, long-service awards recognising 25, 35 and 45 years of membership, and an Honorary Life Member badge.</p>
+        <p>Although each represented a different level of recognition, they shared a consistent design language and production approach, creating a cohesive and distinctive family of membership awards.</p>
+      </div>
+    </div>
+  </div>
+  <div class="grid-section">
+    <div class="img-grid row-full reveal">
+      <div class="grid-img badge-row" tabindex="0" data-gallery="main" data-src="nasuwt-ac-badges.png">
+        <img src="nasuwt-ac-badge-1.png" alt="NASUWT Standard membership badge" loading="lazy" style="aspect-ratio:360/400">
+        <img src="nasuwt-ac-badge-2.png" alt="NASUWT 25 year long-service badge" loading="lazy" style="aspect-ratio:348/400">
+        <img src="nasuwt-ac-badge-3.png" alt="NASUWT 35 year long-service badge" loading="lazy" style="aspect-ratio:347/400">
+        <img src="nasuwt-ac-badge-4.png" alt="NASUWT 45 year long-service badge" loading="lazy" style="aspect-ratio:346/400">
+        <img src="nasuwt-ac-badge-5.png" alt="NASUWT Honorary Life Member badge" loading="lazy" style="aspect-ratio:346/400">
+        <span class="img-caption">Membership and long-service badges</span>
       </div>
     </div>
   </div>
