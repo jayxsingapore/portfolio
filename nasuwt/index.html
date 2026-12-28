@@ -400,10 +400,11 @@ a.evo-col:hover { background: #1c1c1c; }
 .ac-steps { margin-top: 0; }
 @media (max-width:768px) { .ac-stage { aspect-ratio: 4/3; } .ac-stage img { width: 76%; } .ac-steps { gap: 8px; } .ac-steps button { font-size: 8.5px; letter-spacing: .1em; } }
 @media (prefers-reduced-motion: reduce) { .ac-stage img { transition: none; } }
-.ref-row.wide { grid-template-columns: minmax(0, 720px) 1fr; }
-.ref-row.wide .grid-img.keyline img { padding: 5%; }
+.ref-row.wide { grid-template-columns: 1fr 1fr; gap: 80px; }
+.ref-row.wide .grid-img.keyline img { padding: 6% 9%; }
+.ref-row.wide .ref-note p { max-width: 420px; }
 .ref-row.sep { padding-bottom: 56px; border-bottom: 1px solid var(--border); }
-@media (max-width:1024px) { .ref-row.wide { grid-template-columns: 1fr; } .ref-row.sep { padding-bottom: 72px; } }
+@media (max-width:1024px) { .ref-row.wide { grid-template-columns: 1fr; gap: 28px; } .ref-row.wide .grid-img.keyline img { padding: 6% 8%; } .ref-row.sep { padding-bottom: 72px; } }
 
 /* NASUWT: old members' card as a small before reference */
 .ref-row {
@@ -1079,7 +1080,7 @@ a.evo-col:hover { background: #1c1c1c; }
     </div>
   </div>
   <div class="ref-row wide sep reveal">
-    <div class="grid-img keyline" tabindex="0" data-gallery="main" data-src="nasuwt-ac-logos-old-v3.png" style="aspect-ratio:2364/760">
+    <div class="grid-img keyline" tabindex="0" data-gallery="main" data-src="nasuwt-ac-logos-old-v3.png" style="aspect-ratio:2.63/1">
       <img src="nasuwt-ac-logos-old-v3.png" alt="Previous Annual Conference logos for 2022 and 2023, a blue slab with yellow arrows and an outlined wave with teal arrows" loading="lazy">
       <span class="img-caption">Before: the 2022 and 2023 logos</span>
     </div>
@@ -1208,12 +1209,12 @@ a.evo-col:hover { background: #1c1c1c; }
       </div>
     </div>
     <div class="img-grid row-full reveal d1">
-      <div class="grid-img apparel" id="apparel" tabindex="0" data-gallery="main" data-src="nasuwt-apparel-v4.jpg" style="aspect-ratio:1561/1007;background:#BAD62D">
-        <div class="ap" data-name="Polo shirt" style="left:7.431%;top:5.164%;width:20.692%;z-index:3"><img src="nasuwt-ap-front.webp" alt="NASUWT branded polo shirts, hoodie, t-shirt, caps, beanie and lime drawstring bag worn by staff" loading="lazy"></div>
-        <div class="ap" data-name="Polo shirt, back print" style="left:24.664%;top:4.965%;width:16.848%;z-index:1"><img src="nasuwt-ap-back.webp" alt="Navy polo shirt with the vertical NASUWT The Teachers' Union logo on the back" loading="lazy"></div>
-        <div class="ap" data-name="Zip hoodie and beanie" style="left:37.988%;top:2.88%;width:21.973%;z-index:2"><img src="nasuwt-ap-hood.webp" alt="Navy zip hoodie and lime beanie with the NASUWT logo" loading="lazy"></div>
-        <div class="ap" data-name="V-neck tee and cap" style="left:62.46%;top:7.547%;width:18.065%;z-index:3"><img src="nasuwt-ap-vneck.webp" alt="Navy V-neck t-shirt and cap with the NASUWT logo" loading="lazy"></div>
-        <div class="ap" data-name="Cap and drawstring bag" style="left:77.322%;top:8.342%;width:15.247%;z-index:2"><img src="nasuwt-ap-bag.webp" alt="Navy cap and lime drawstring bag with the NASUWT logo" loading="lazy"></div>
+      <div class="grid-img apparel" id="apparel" tabindex="0" data-gallery="main" data-src="nasuwt-apparel-v5.jpg" style="aspect-ratio:1561/1007;background:#8fb61a url(nasuwt-apparel-bg.jpg) center/cover no-repeat">
+        <div class="ap" data-name="Polo shirt" style="left:13.517%;top:11.023%;width:18.193%;z-index:3"><img src="nasuwt-ap-front.webp" alt="NASUWT branded polo shirts, hoodie, t-shirt, caps, beanie and lime drawstring bag worn by staff" loading="lazy"></div>
+        <div class="ap" data-name="Polo shirt, back print" style="left:28.764%;top:10.924%;width:14.734%;z-index:1"><img src="nasuwt-ap-back.webp" alt="Navy polo shirt with the vertical NASUWT The Teachers' Union logo on the back" loading="lazy"></div>
+        <div class="ap" data-name="Zip hoodie and beanie" style="left:40.423%;top:8.937%;width:19.283%;z-index:2"><img src="nasuwt-ap-hood.webp" alt="Navy zip hoodie and lime beanie with the NASUWT logo" loading="lazy"></div>
+        <div class="ap" data-name="V-neck tee and cap" style="left:61.883%;top:13.009%;width:15.887%;z-index:3"><img src="nasuwt-ap-vneck.webp" alt="Navy V-neck t-shirt and cap with the NASUWT logo" loading="lazy"></div>
+        <div class="ap" data-name="Cap and drawstring bag" style="left:74.952%;top:13.704%;width:13.453%;z-index:2"><img src="nasuwt-ap-bag.webp" alt="Navy cap and lime drawstring bag with the NASUWT logo" loading="lazy"></div>
         <span class="img-caption" id="apCap" data-def="Staff apparel and merchandise">Staff apparel and merchandise</span>
       </div>
     </div>
