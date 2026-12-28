@@ -30,6 +30,10 @@ html { scroll-behavior: smooth; font-size: 16px; }
   --ease:     cubic-bezier(0.16, 1, 0.3, 1);
   --nav-h:    72px;
   --gutter:   60px;
+  /* SPACING SYSTEM (shared across all pages) */
+  --s-sec:    96px;  /* above + below every divider rule, above every part label */
+  --s-head:   28px;  /* small label to headline */
+  --s-media:  56px;  /* text block to its images, and image to image group */
   --max:      1280px;
 }
 
@@ -183,7 +187,7 @@ nav {
 /* Two column text blocks */
 .proj-intro {
   display: grid; grid-template-columns: 1fr 1fr;
-  gap: 80px; padding: 120px 0;
+  gap: 80px; padding: var(--s-sec) 0;
   border-bottom: 1px solid var(--border);
 }
 .intro-heading {
@@ -195,8 +199,13 @@ nav {
 .intro-heading em { font-style: italic; color: var(--accent); }
 .intro-text {
   font-size: 16px; line-height: 1.85;
-  color: var(--muted); padding-top: 8px;
+  color: var(--muted); padding-top: 0;
 }
+/* Body copy top aligns with the first line of the left column:
+   the small label when there is one, otherwise the headline cap height */
+.proj-intro .intro-text { padding-top: 0; margin-top: -5px; }
+.proj-intro:not(:has(.label)) .intro-text { margin-top: 0; padding-top: max(0px, calc(clamp(28px, 3vw, 44px) * .2825 - 11px)); }
+.proj-intro .label[style] { margin-bottom: var(--s-head) !important; }
 .intro-text p + p { margin-top: 18px; }
 .intro-text strong { color: var(--text); font-weight: 500; }
 .intro-sub {
@@ -206,16 +215,23 @@ nav {
 .intro-sub .label { margin-bottom: 16px; }
 
 /* Text block that sits above an image grid */
-.proj-intro.tight { padding: 100px 0 64px; border-bottom: none; }
-.proj-intro.tight.ac { padding: 40px 0 24px; border-bottom: none; }
-@media (max-width:1024px) { .proj-intro.tight.ac { padding: 36px 0 20px; } }
-.mag-label { padding: 56px 0 22px; }
+.proj-intro.tight { padding: var(--s-sec) 0 var(--s-media); border-bottom: none; }
+/* a block that opens a part sits directly under the part label */
+.part-divider + .proj-intro, .part-divider + .logo-evo { padding-top: 0; }
+.label .pt-n { color: var(--accent); }
+/* heading-first block under a part label: body copy aligns with the part label, headline sits below it */
+.part-divider + .proj-intro:not(:has(.label)) { margin-top: calc(-1 * (16px + var(--s-head))); }
+.part-divider + .proj-intro:not(:has(.label)) .intro-heading { margin-top: calc(16px + var(--s-head)); }
+.part-divider + .proj-intro:not(:has(.label)) .intro-text { margin-top: -5px; padding-top: 0; }
+.proj-intro.sep { padding-bottom: var(--s-sec); border-bottom: 1px solid var(--border); }
+.mag-label { padding: 0 0 24px; }
+.proj-intro + .mag-label { padding-top: 0; }
+.grid-section + .mag-label { padding-top: var(--s-media); }
 .grid-section.mag-first { border-bottom: 0; padding-bottom: 0; }
-@media (max-width:1024px) { .mag-label { padding: 40px 0 18px; } }
 
 /* Logo note */
 .mark-section {
-  padding: 120px 0;
+  padding: var(--s-sec) 0;
   border-bottom: 1px solid var(--border);
 }
 .mark-text {
@@ -229,7 +245,7 @@ nav {
 
 /* ─── IMAGE GRID ─── */
 .grid-section {
-  padding: 0 0 100px;
+  padding: 0 0 var(--s-sec);
   border-bottom: 1px solid var(--border);
 }
 .img-grid { display: grid; gap: 3px; }
@@ -237,10 +253,10 @@ nav {
 
 .row-2 { grid-template-columns: 1fr 1fr; }
 .row-full { grid-template-columns: 1fr; }
-.grid-img.badge-row { display:flex; align-items:center; justify-content:center; gap:2.2%; padding:48px 3% 64px; background:transparent; }
+.grid-img.badge-row { display:flex; align-items:center; justify-content:center; gap:2.2%; padding:0 3%; background:transparent; }
 .grid-img.badge-row { background:transparent; }
 .grid-img.badge-row img { display:block; width:auto; height:auto; max-width:none; min-width:0; flex:1 1 0; object-fit:contain; }
-@media (max-width:768px) { .grid-img.badge-row { flex-wrap:wrap; gap:22px 5%; padding:36px 6% 56px; } .grid-img.badge-row img { width:27%; flex:0 0 27%; height:auto; } }
+@media (max-width:768px) { .grid-img.badge-row { flex-wrap:wrap; gap:22px 5%; padding:0 6%; } .grid-img.badge-row img { width:27%; flex:0 0 27%; height:auto; } }
 .row-4 { grid-template-columns: repeat(4,1fr); gap: 2.6%; padding: 72px 6% 0; background: transparent; }
 @media (max-width:768px) { .row-4 { grid-template-columns: 1fr 1fr; gap: 5%; padding: 40px 9% 0; } }
 /* column ratio matches the two image aspect ratios so both sit at the same height */
@@ -282,7 +298,7 @@ nav {
 
 /* ─── CLOSING STATEMENT ─── */
 .statement-section {
-  padding: 140px 0;
+  padding: calc(var(--s-sec) * 1.5) 0;
   border-bottom: 1px solid var(--border);
 }
 .statement {
@@ -379,7 +395,7 @@ a.evo-col:hover { background: #1c1c1c; }
 
 /* Part divider */
 .part-divider {
-  padding: 120px 0 0;
+  padding: var(--s-sec) 0 var(--s-head);
 }
 .part-no {
   font-family: var(--serif); font-style: italic;
@@ -391,7 +407,7 @@ a.evo-col:hover { background: #1c1c1c; }
 
 
 /* NASUWT: Annual Conference logo run (one logo at a time) */
-.ac-evo { padding: 0 0 56px; border-bottom: 1px solid var(--border); }
+.ac-evo { padding: 0 0 var(--s-sec); border-bottom: 1px solid var(--border); }
 .ac-panel { position: relative; background: #0B0E30; }
 .ac-stage { position: relative; aspect-ratio: 16/7; }
 .ac-stage img { position: absolute; left: 50%; top: 50%; width: 50%; height: auto; display: block; opacity: 0; transform: translate(-50%,-50%) scale(.97); transition: opacity .9s cubic-bezier(.4,0,.2,1), transform 1.1s cubic-bezier(.4,0,.2,1); }
@@ -402,13 +418,16 @@ a.evo-col:hover { background: #1c1c1c; }
 .ref-row.wide { grid-template-columns: 1fr 1fr; gap: 80px; }
 .ref-row.wide .grid-img.keyline img { padding: 6% 9%; }
 .ref-row.wide .ref-note p { max-width: 420px; }
-.ref-row.sep { padding-bottom: 56px; border-bottom: 1px solid var(--border); }
-@media (max-width:1024px) { .ref-row.wide { grid-template-columns: 1fr; gap: 28px; } .ref-row.wide .grid-img.keyline img { padding: 6% 8%; } .ref-row.sep { padding-bottom: 72px; } }
+.ref-row.sep { padding-bottom: var(--s-sec); border-bottom: 1px solid var(--border); }
+/* old logos: bottom of the box lines up with the last line of the Before text */
+.ref-row.wide { align-items: end; }
+.ref-row.wide .ref-note { padding-bottom: 0; margin-bottom: -7px; }
+@media (max-width:1024px) { .ref-row.wide { grid-template-columns: 1fr; gap: 28px; } .ref-row.wide .grid-img.keyline img { padding: 6% 8%; } .ref-row.sep { padding-bottom: var(--s-sec); } .ref-row.wide { align-items: start; } .ref-row.wide .ref-note { margin-bottom: 0; } }
 
 /* NASUWT: old members' card as a small before reference */
 .ref-row {
   display: grid; grid-template-columns: minmax(0, 560px) 1fr;
-  gap: 56px; align-items: center; padding: 0 0 72px;
+  gap: 56px; align-items: center; padding: 0 0 var(--s-media);
 }
 .ref-row .grid-img { background: transparent; }
 .ref-row .grid-img img { object-fit: contain; }
@@ -432,7 +451,7 @@ a.evo-col:hover { background: #1c1c1c; }
 .bp img.out { opacity:0; transform:translateY(5%); z-index:1; }
 .bp-meta { display:flex; justify-content:space-between; margin-top:12px; font-family:var(--mono); font-size:9px; letter-spacing:.16em; text-transform:uppercase; color:var(--muted); }
 /* Logo evolution: plays on view, loops, steps are clickable */
-.logo-evo { padding: 72px 0 24px; }
+.logo-evo { padding: 0 0 var(--s-sec); border-bottom: 1px solid var(--border); }
 .le-head { margin-bottom: 8px; }
 .le-stage { position: relative; height: clamp(300px, 38vw, 440px); }
 .le-stage img { position: absolute; left: 50%; top: 50%; display: block; transform: translate(-50%,-50%); }
@@ -456,7 +475,7 @@ a.evo-col:hover { background: #1c1c1c; }
 .le-steps button:hover { color: var(--text); }
 .le-steps button.on { color: var(--accent); border-top-color: var(--accent); }
 .le-steps button:focus-visible { outline: 1px solid var(--accent); outline-offset: 2px; }
-@media (max-width:768px) { .at-wrap .at-stage { padding: 9% 7% 12.5%; } .logo-evo { padding: 48px 0 8px; } .le-stage { height: 290px; } .le-a, .le-b { width: 66%; } .le-steps { gap: 10px; } .le-steps button { font-size: 9px; letter-spacing: .14em; } }
+@media (max-width:768px) { .at-wrap .at-stage { padding: 9% 7% 12.5%; } .le-stage { height: 290px; } .le-a, .le-b { width: 66%; } .le-steps { gap: 10px; } .le-steps button { font-size: 9px; letter-spacing: .14em; } }
 @media (prefers-reduced-motion: reduce) { .le-a, .le-b, .le-block, .le-block img { transition: none !important; } }
 /* Brand architecture: one frame, soft dissolve */
 .arch-frame .arch-layer { position: absolute; inset: 0; }
@@ -472,7 +491,7 @@ a.evo-col:hover { background: #1c1c1c; }
 .arch-steps { margin-top: 18px; }
 @media (prefers-reduced-motion: reduce) { .arch-a, .arch-tag-a, .arch-tag-b { transition: none !important; } }
 /* Awesome Teacher identifier animation */
-.at-wrap { padding: 40px 0 64px; }
+.at-wrap { padding: 0 0 var(--s-media); }
 .at-stage { position: relative; width: 100%; background: #BFD730; border: 1px solid var(--border); overflow: hidden; container-type: inline-size; }
 .at-stage { padding: 8.7% 16.5% 11.9%; }
 .at-art { position: relative; width: 100%; }
@@ -571,17 +590,15 @@ a.evo-col:hover { background: #1c1c1c; }
   .evo.four, .evo.six, .evo.seven { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
-  .part-divider { padding-top: 80px; }
-  :root { --gutter: 24px; }
+  :root { --gutter: 24px; --s-sec: 64px; --s-head: 20px; --s-media: 40px; }
   nav { padding: 0 24px; }
   .hero-img-wrap { height: 62vh; }
   .hero-img-wrap img { left: 50%; width: auto; height: 125%; max-width: none; transform: translateX(-49%); }
   .meta-cell { padding: 22px 24px; }
-  .proj-intro { grid-template-columns: 1fr; gap: 32px; padding: 80px 0; }
-  .ref-row { grid-template-columns: 1fr; gap: 28px; padding-bottom: 56px; }
-  .proj-intro.tight { padding: 72px 0 40px; }
-  .mark-section, .statement-section { padding: 80px 0; }
-  .grid-section { padding-bottom: 72px; }
+  .proj-intro { grid-template-columns: 1fr; gap: 24px; }
+  .proj-intro .intro-text, .proj-intro:not(:has(.label)) .intro-text { padding-top: 0; margin-top: 0; }
+  .part-divider + .proj-intro:not(:has(.label)), .part-divider + .proj-intro:not(:has(.label)) .intro-heading, .part-divider + .proj-intro:not(:has(.label)) .intro-text { margin-top: 0; }
+  .ref-row { grid-template-columns: 1fr; gap: 28px; }
   .row-2, .row-nine, .row-ar, .row-3, .row-np, .row-ml, .row-id { grid-template-columns: 1fr; }
   .evo, .evo.four, .evo.six, .evo.seven { grid-template-columns: 1fr; }
   .evo.seven a:last-child { grid-column: auto; }
@@ -693,10 +710,10 @@ a.evo-col:hover { background: #1c1c1c; }
   </div>
 
   <div class="part-divider" id="p1">
-    <div class="label reveal">Part I &middot; Brand strategy</div>
+    <div class="label reveal"><span><span class="pt-n">Part I</span> &middot; Brand strategy</span></div>
   </div>
 
-  <div class="proj-intro tight">
+  <div class="proj-intro tight sep">
     <div class="reveal">
       <div class="label" style="margin-bottom:28px">Building the Creative Hub</div>
       <h2 class="intro-heading">A new way of thinking.<br><em>A more connected creative function.</em></h2>
@@ -725,11 +742,10 @@ a.evo-col:hover { background: #1c1c1c; }
     </div>
   </div>
   <div class="part-divider" id="p2">
-    <div class="label reveal">Part II &middot; The new identity</div>
+    <div class="label reveal"><span><span class="pt-n">Part II</span> &middot; The new identity</span></div>
   </div>
 
   <section class="logo-evo" id="logoEvo" data-state="0" aria-label="Evolution of the NASUWT logo: original, refresh and block logo">
-    <div class="le-head"><div class="label">The evolution of the signature</div></div>
     <div class="le-stage">
       <img class="le-a" src="nasuwt-logo-original.png" alt="Original NASUWT The Teachers' Union logo in blue and grey">
       <img class="le-b" src="nasuwt-logo-refresh.png" alt="Refreshed NASUWT The Teachers' Union logo in navy and lime">
@@ -786,7 +802,7 @@ a.evo-col:hover { background: #1c1c1c; }
   </div>
 
   <div class="part-divider" id="p3">
-    <div class="label reveal">Part III &middot; Member experience</div>
+    <div class="label reveal"><span><span class="pt-n">Part III</span> &middot; Member experience</span></div>
   </div>
 
   <div class="proj-intro tight">
@@ -1025,7 +1041,7 @@ a.evo-col:hover { background: #1c1c1c; }
   </div>
 
   <div class="part-divider" id="p4">
-    <div class="label reveal">Part IV &middot; Member publications</div>
+    <div class="label reveal"><span><span class="pt-n">Part IV</span> &middot; Member publications</span></div>
   </div>
 
   <div class="proj-intro tight">
@@ -1064,7 +1080,7 @@ a.evo-col:hover { background: #1c1c1c; }
   </div>
 
   <div class="part-divider" id="p5">
-    <div class="label reveal">Part V &middot; Annual Conference</div>
+    <div class="label reveal"><span><span class="pt-n">Part V</span> &middot; Annual Conference</span></div>
   </div>
 
   <div class="proj-intro tight ac">
@@ -1120,9 +1136,9 @@ a.evo-col:hover { background: #1c1c1c; }
     </div>
     <div class="reveal d1">
       <div class="intro-text">
-        <p>For the 2025 Annual Conference in Liverpool, I introduced the host city name as an integral part of the identity, strengthening the connection between the event and its location. This gave each conference a distinct sense of place while retaining the recognisable core design.</p>
+        <p>For the 2025 Annual Conference in Liverpool, I introduced the host city name as an integral part of the identity, strengthening the connection between the event and its location. This gave each conference a distinct sense of place while retaining the <strong>recognisable core design.</strong></p>
         <p>The approach continued with Birmingham in 2026 and 2027, establishing a flexible framework for future conferences.</p>
-        <p>The identity was rolled out across the entire event experience and supporting communications, from <strong>six-metre banners,</strong> venue graphics and staging to digital displays, publications, stationery, apparel and merchandise.</p>
+        <p>The identity was rolled out across the entire event experience and supporting communications, from six-metre banners, venue graphics and staging to digital displays, publications, stationery, apparel and merchandise.</p>
         <p>Each application was developed around the new visual language, creating a cohesive experience while allowing individual materials to retain their own character and purpose.</p>
       </div>
     </div>
@@ -1181,7 +1197,7 @@ a.evo-col:hover { background: #1c1c1c; }
   </div>
 
   <div class="part-divider" id="p6">
-    <div class="label reveal">Part VI &middot; Everyday touchpoints</div>
+    <div class="label reveal"><span><span class="pt-n">Part VI</span> &middot; Everyday touchpoints</span></div>
   </div>
 
   <div class="proj-intro tight">
@@ -1220,7 +1236,7 @@ a.evo-col:hover { background: #1c1c1c; }
   </div>
 
   <div class="part-divider" id="p7">
-    <div class="label reveal">Part VII &middot; Process &amp; impact</div>
+    <div class="label reveal"><span><span class="pt-n">Part VII</span> &middot; Process &amp; impact</span></div>
   </div>
 
   <div class="proj-intro tight">
