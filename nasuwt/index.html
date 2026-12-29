@@ -372,6 +372,23 @@ nav {
   .grid-img.apparel.in .ap:hover { transform: translateY(-6px); transition-delay: 0s; }
 }
 @media (prefers-reduced-motion: reduce) { .grid-img.apparel .ap { opacity: 1; transform: none; transition: none; } }
+/* Conference covers and badges: step in one by one, like the apparel */
+@keyframes stepIn { from { opacity:0; transform: translateY(36px) scale(.97); } to { opacity:1; transform:none; } }
+.img-grid.row-4.reveal:not(.in) .grid-img, .img-grid.reveal:not(.in) .badge-row img { opacity:0; }
+.img-grid.row-4.reveal.in .grid-img { animation: stepIn 1s cubic-bezier(.16,1,.3,1) backwards; }
+.img-grid.reveal.in .badge-row img { animation: stepIn 1s cubic-bezier(.16,1,.3,1) backwards; }
+.img-grid.row-4.reveal.in .grid-img:nth-child(1), .img-grid.reveal.in .badge-row img:nth-child(1) { animation-delay:.1s; }
+.img-grid.row-4.reveal.in .grid-img:nth-child(2), .img-grid.reveal.in .badge-row img:nth-child(2) { animation-delay:.24s; }
+.img-grid.row-4.reveal.in .grid-img:nth-child(3), .img-grid.reveal.in .badge-row img:nth-child(3) { animation-delay:.38s; }
+.img-grid.row-4.reveal.in .grid-img:nth-child(4), .img-grid.reveal.in .badge-row img:nth-child(4) { animation-delay:.52s; }
+.img-grid.reveal.in .badge-row img:nth-child(5) { animation-delay:.66s; }
+@media (hover: hover) {
+  .grid-img.badge-row img { transition: transform .5s cubic-bezier(.16,1,.3,1), opacity .3s; }
+  .grid-img.badge-row:hover img { transform: none; }
+  .grid-img.badge-row img:hover { transform: translateY(-8px) scale(1.04); }
+}
+@media (prefers-reduced-motion: reduce) { .img-grid.reveal:not(.in) .badge-row img, .img-grid.row-4.reveal:not(.in) .grid-img { opacity:1; } .img-grid.reveal.in .badge-row img, .img-grid.row-4.reveal.in .grid-img { animation:none; } }
+
 
 /* Parts overview, jump nav */
 .evo.six { grid-template-columns: repeat(6, 1fr); }
@@ -1214,7 +1231,7 @@ a.evo-col:hover { background: #1c1c1c; }
     <div class="img-grid row-full reveal">
       <div class="grid-img" tabindex="0" data-gallery="main" data-src="nasuwt-id-cards.jpg" style="aspect-ratio:2400/1349">
         <img src="nasuwt-id-cards.jpg" alt="NASUWT staff, case worker, executive and visitor ID cards on lime lanyards" loading="lazy">
-        <span class="img-caption">Staff, case worker and executive ID cards</span>
+        <span class="img-caption">Staff, case worker, executive and visitor ID cards</span>
       </div>
     </div>
     <div class="img-grid row-full reveal d1">
