@@ -204,9 +204,10 @@ nav {
 /* Body copy top aligns with the first line of the left column:
    the small label when there is one, otherwise the headline cap height */
 .proj-intro .intro-text { padding-top: 0; margin-top: -5px; }
-.proj-intro:not(:has(.label)) .intro-text { margin-top: 0; padding-top: max(0px, calc(clamp(28px, 3vw, 44px) * .2825 - 11px)); }
+.proj-intro:not(:has(> .reveal:first-child > .label)) .intro-text { margin-top: 0; padding-top: max(0px, calc(clamp(28px, 3vw, 44px) * .2825 - 11px)); }
 .proj-intro .label[style] { margin-bottom: var(--s-head) !important; }
 .intro-text p + p { margin-top: 18px; }
+.intro-text p, .ref-note p, .evo-col p, .evo-col li { text-wrap: pretty; }
 .intro-text strong { color: var(--text); font-weight: 500; }
 .intro-sub {
   margin-top: 36px; padding-top: 28px;
@@ -220,9 +221,9 @@ nav {
 .part-divider + .proj-intro, .part-divider + .logo-evo { padding-top: 0; }
 .label .pt-n { color: var(--accent); }
 /* heading-first block under a part label: body copy aligns with the part label, headline sits below it */
-.part-divider + .proj-intro:not(:has(.label)) { margin-top: calc(-1 * (16px + var(--s-head))); }
-.part-divider + .proj-intro:not(:has(.label)) .intro-heading { margin-top: calc(16px + var(--s-head)); }
-.part-divider + .proj-intro:not(:has(.label)) .intro-text { margin-top: -5px; padding-top: 0; }
+.part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)) { margin-top: calc(-1 * (16px + var(--s-head))); }
+.part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)) .intro-heading { margin-top: calc(16px + var(--s-head)); }
+.part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)) .intro-text { margin-top: -5px; padding-top: 0; }
 .proj-intro.sep { padding-bottom: var(--s-sec); border-bottom: 1px solid var(--border); }
 .mag-label { padding: 0 0 24px; }
 .proj-intro + .mag-label { padding-top: 0; }
@@ -596,8 +597,8 @@ a.evo-col:hover { background: #1c1c1c; }
   .hero-img-wrap img { left: 50%; width: auto; height: 125%; max-width: none; transform: translateX(-49%); }
   .meta-cell { padding: 22px 24px; }
   .proj-intro { grid-template-columns: 1fr; gap: 24px; }
-  .proj-intro .intro-text, .proj-intro:not(:has(.label)) .intro-text { padding-top: 0; margin-top: 0; }
-  .part-divider + .proj-intro:not(:has(.label)), .part-divider + .proj-intro:not(:has(.label)) .intro-heading, .part-divider + .proj-intro:not(:has(.label)) .intro-text { margin-top: 0; }
+  .proj-intro .intro-text, .proj-intro:not(:has(> .reveal:first-child > .label)) .intro-text { padding-top: 0; margin-top: 0; }
+  .part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)), .part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)) .intro-heading, .part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)) .intro-text { margin-top: 0; }
   .ref-row { grid-template-columns: 1fr; gap: 28px; }
   .row-2, .row-nine, .row-ar, .row-3, .row-np, .row-ml, .row-id { grid-template-columns: 1fr; }
   .evo, .evo.four, .evo.six, .evo.seven { grid-template-columns: 1fr; }
@@ -715,12 +716,11 @@ a.evo-col:hover { background: #1c1c1c; }
 
   <div class="proj-intro tight sep">
     <div class="reveal">
-      <div class="label" style="margin-bottom:28px">Building the Creative Hub</div>
       <h2 class="intro-heading">A new way of thinking.<br><em>A more connected creative function.</em></h2>
     </div>
     <div class="reveal d1">
       <div class="intro-text">
-        <p>A key part of my vision was to move beyond the traditional design department and establish a centralised <strong>Creative Hub,</strong> bringing creative, design and digital capabilities together under one integrated function.</p>
+        <p>A key part of my vision was to move beyond the traditional design department and establish a <strong>centralised Creative Hub,</strong> bringing creative, design and digital capabilities together under one integrated function.</p>
         <p>The ambition was to create a more collaborative, efficient and strategically driven service for the entire Union, improving creative consistency, raising standards and ensuring communications were more cohesive and recognisably on-brand.</p>
         <p>I proposed a new operating model centred around an integrated creative team, supported by a Client Services function, creating a clearer connection between internal stakeholders and creative delivery.</p>
         <p>The longer-term vision was to expand the team, strengthen its digital capabilities and build a more progressive, agile creative function, better equipped to support the Union&rsquo;s evolving needs and ambitions.</p>
@@ -1530,6 +1530,21 @@ a.evo-col:hover { background: #1c1c1c; }
   if('IntersectionObserver' in window){
     new IntersectionObserver(function(es){ inView=es[0].isIntersecting; if(inView) start(); else stop(); },{threshold:.35}).observe(sec);
   } else { inView=true; start(); }
+})();
+</script>
+
+<script>
+/* keep the last two words of each paragraph together, so no single word is left on its own line */
+(function(){
+  var els=document.querySelectorAll('.intro-text p,.ref-note p,.mark-text,.evo-col p,.evo-col li');
+  Array.prototype.forEach.call(els,function(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],n;
+    while((n=w.nextNode())){ if(n.nodeValue.trim()) nodes.push(n); }
+    if(!nodes.length) return;
+    var last=nodes[nodes.length-1],t=last.nodeValue.replace(/\s+$/,''),tail=last.nodeValue.slice(t.length),i=t.lastIndexOf(' ');
+    if(i>0){ last.nodeValue=t.slice(0,i)+'\u00a0'+t.slice(i+1)+tail; }
+    else if(nodes.length>1){ var p=nodes[nodes.length-2]; if(/\s$/.test(p.nodeValue)) p.nodeValue=p.nodeValue.replace(/\s+$/,'\u00a0'); }
+  });
 })();
 </script>
 </body>
