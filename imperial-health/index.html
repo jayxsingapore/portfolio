@@ -429,6 +429,38 @@ nav {
   .reveal { opacity: 1; transform: none; transition: none; }
   #wipe { display: none; }
 }
+
+/* ─── SPACING SYSTEM (shared across all project pages) ───
+   --s-sec   space above and below every divider rule, and above every Part label
+   --s-head  small label to headline
+   --s-media text block to its images
+   Body copy top aligns with the first line of the left column (label, else headline). */
+:root { --s-sec: 96px; --s-head: 28px; --s-media: 56px; }
+.proj-intro { padding: var(--s-sec) 0; }
+.proj-intro.tight { padding: var(--s-sec) 0 var(--s-media); border-bottom: none; }
+.proj-intro.tight:has(+ .proj-intro) { padding-bottom: var(--s-sec); border-bottom: 1px solid var(--border); }
+.mark-section { padding: var(--s-sec) 0; }
+.mark-section:has(+ .grid-section) { padding-bottom: var(--s-media); border-bottom: none; }
+.grid-section { padding: 0 0 var(--s-sec); }
+.statement-section { padding: calc(var(--s-sec) * 1.5) 0; }
+.part-divider { padding: var(--s-sec) 0 var(--s-head); }
+.part-divider + .proj-intro, .part-divider + .proj-intro.tight { padding-top: 0; }
+.label .pt-n { color: var(--accent); }
+.proj-intro .label[style] { margin-bottom: var(--s-head) !important; }
+.proj-intro .intro-text { padding-top: 0; margin-top: -5px; }
+.proj-intro:not(:has(> .reveal:first-child > .label)) .intro-text { margin-top: 0; padding-top: max(0px, calc(clamp(28px, 3vw, 44px) * .2825 - 11px)); }
+/* heading-first block under a part label: body copy aligns with the part label, headline sits below it */
+.part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)) { margin-top: calc(-1 * (16px + var(--s-head))); }
+.part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)) .intro-heading { margin-top: calc(16px + var(--s-head)); }
+.part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)) .intro-text { margin-top: -5px; padding-top: 0; }
+.intro-text p, .ref-note p, .evo-col p, .evo-col li { text-wrap: pretty; }
+@media (max-width: 768px) {
+  :root { --s-sec: 64px; --s-head: 20px; --s-media: 40px; }
+  .proj-intro { gap: 24px; }
+  .proj-intro .intro-text, .proj-intro:not(:has(> .reveal:first-child > .label)) .intro-text { padding-top: 0; margin-top: 0; }
+  .part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)), .part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)) .intro-heading, .part-divider + .proj-intro:not(:has(> .reveal:first-child > .label)) .intro-text { margin-top: 0; }
+  .tag { top: 10px; left: 10px; font-size: 7px; letter-spacing: .14em; padding: 4px 8px; }
+}
 </style>
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sanjay">
@@ -778,5 +810,20 @@ nav {
 })();
 </script>
 <script data-goatcounter="https://sanjayxportfolio.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<script>
+/* keep the last two words of each paragraph together, so no single word is left on its own line */
+(function(){
+  var els=document.querySelectorAll('.intro-text p,.ref-note p,.mark-text,.evo-col p,.evo-col li');
+  Array.prototype.forEach.call(els,function(el){
+    var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),nodes=[],n;
+    while((n=w.nextNode())){ if(n.nodeValue.trim()) nodes.push(n); }
+    if(!nodes.length) return;
+    var last=nodes[nodes.length-1],t=last.nodeValue.replace(/\s+$/,''),tail=last.nodeValue.slice(t.length),i=t.lastIndexOf(' ');
+    if(i>0){ last.nodeValue=t.slice(0,i)+'\u00a0'+t.slice(i+1)+tail; }
+    else if(nodes.length>1){ var p=nodes[nodes.length-2]; if(/\s$/.test(p.nodeValue)) p.nodeValue=p.nodeValue.replace(/\s+$/,'\u00a0'); }
+  });
+})();
+</script>
 </body>
 </html>
